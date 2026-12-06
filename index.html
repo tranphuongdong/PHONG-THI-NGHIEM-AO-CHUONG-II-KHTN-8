@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phòng Thí Nghiệm Ảo KHTN 8 - Chương II</title>
+<style>
+:root {
+  --rose: #f489a2;
+  --rose-light: #fbc4d2;
+  --rose-pale: #fff0f3;
+  --mint: #7ecab5;
+  --mint-light: #bce5d8;
+  --mint-pale: #eaf9f4;
+  --gold: #f4c87a;
+  --gold-light: #fce4b5;
+  --gold-pale: #fff8e6;
+  --lavender: #b5a3d9;
+  --lavender-light: #d9ceef;
+  --lavender-pale: #f3eefa;
+  --sky: #8ecae6;
+  --sky-light: #c2e3f0;
+  --cream: #fdf8f4;
+  --card: #ffffff;
+  --text: #4a3b4e;
+  --text-light: #8b7a90;
+  --shadow: 0 6px 24px rgba(244,137,162,0.15);
+  --shadow-lg: 0 12px 40px rgba(244,137,162,0.25);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========== HEADER ========== */
+header {
+  background: linear-gradient(135deg, #fbc4d2 0%, #bce5d8 50%, #fce4b5 100%);
+  padding: 55px 20px 45px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+header::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(255,255,255,0.6) 0%, transparent 30%);
+}
+.bubble-float {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.2));
+  box-shadow: inset -3px -3px 8px rgba(180,150,180,0.2);
+  animation: bubbleUp linear infinite;
+  pointer-events: none;
+}
+@keyframes bubbleUp {
+  0% { transform: translateY(400px) scale(0.3); opacity: 0; }
+  15% { opacity: 0.7; }
+  100% { transform: translateY(-100px) scale(1); opacity: 0; }
+}
+.sparkle {
+  position: absolute;
+  font-size: 20px;
+  animation: sparkleTwinkle 2s infinite;
+  pointer-events: none;
+}
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+.header-inner { position: relative; z-index: 10; max-width: 950px; margin: 0 auto; }
+.mascot-hero {
+  font-size: 75px;
+  display: inline-block;
+  animation: mascotBounce 2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 20px rgba(180,150,180,0.4));
+  margin-bottom: 8px;
+}
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+header .school {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #6d4f60;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+header h1 {
+  font-size: clamp(24px, 5vw, 42px);
+  margin-bottom: 10px;
+  color: #5a3f5c;
+  font-weight: 900;
+  text-shadow: 2px 2px 0 rgba(255,255,255,0.7);
+  letter-spacing: 0.5px;
+}
+header .subtitle {
+  font-size: clamp(13px, 2vw, 17px);
+  color: #7a5e70;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.teacher-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5a3f5c;
+  border: 2px solid rgba(255,255,255,0.9);
+  box-shadow: 0 4px 20px rgba(180,150,180,0.2);
+}
+.teacher-tag .avatar {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+/* ========== NAV ========== */
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  background: var(--card);
+  padding: 15px 20px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+  border-bottom: 3px solid var(--rose-pale);
+}
+.nav-btn {
+  padding: 10px 18px;
+  background: var(--rose-pale);
+  border: 2px solid transparent;
+  border-radius: 25px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: var(--rose-light);
+}
+.nav-btn.active {
+  background: linear-gradient(135deg, var(--rose), var(--rose-light));
+  color: white;
+  box-shadow: 0 6px 20px rgba(244,137,162,0.5);
+  border-color: white;
+}
+
+/* ========== MAIN ========== */
+.lab-main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+.lab-section { display: none; animation: sectionIn 0.5s ease; }
+.lab-section.active { display: block; }
+@keyframes sectionIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== DASHBOARD ========== */
+.dashboard-hero { text-align: center; padding: 20px 20px 40px; }
+.dashboard-hero h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+  color: #5a3f5c;
+}
+.dashboard-hero p {
+  color: var(--text-light);
+  font-size: 15px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+.lab-card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 3px solid transparent;
+}
+.lab-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--rose-light);
+}
+.lab-card:nth-child(1) { background: linear-gradient(135deg, #fff0f3, #fbc4d2); }
+.lab-card:nth-child(2) { background: linear-gradient(135deg, #eaf9f4, #bce5d8); }
+.lab-card:nth-child(3) { background: linear-gradient(135deg, #fff8e6, #fce4b5); }
+.lab-card:nth-child(4) { background: linear-gradient(135deg, #f3eefa, #d9ceef); }
+.lab-card:nth-child(5) { background: linear-gradient(135deg, #e8f6fc, #c2e3f0); }
+.lab-card:nth-child(6) { background: linear-gradient(135deg, #fff0f3, #fce4b5); }
+.lab-icon {
+  font-size: 55px;
+  margin-bottom: 14px;
+  display: inline-block;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.lab-card h3 {
+  font-size: 18px;
+  color: #5a3f5c;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+.lab-card p {
+  color: var(--text-light);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.lab-card .btn-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: white;
+  color: #5a3f5c;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.lab-card:hover .btn-enter {
+  background: #5a3f5c;
+  color: white;
+  transform: translateX(5px);
+}
+
+/* ========== TOOLBAR ========== */
+.lab-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 16px 22px;
+  background: var(--card);
+  border-radius: 18px;
+  border-left: 6px solid var(--rose);
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+}
+.back-btn {
+  padding: 10px 20px;
+  background: var(--rose-pale);
+  color: var(--text);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: all .3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-btn:hover {
+  background: var(--rose);
+  color: white;
+  transform: translateX(-4px);
+}
+.lab-toolbar h2 {
+  flex: 1;
+  font-size: 22px;
+  color: #5a3f5c;
+}
+.lab-tag {
+  padding: 6px 16px;
+  background: var(--gold-light);
+  color: #6d4f60;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid var(--gold);
+}
+
+/* ========== WORKSPACE ========== */
+.lab-workspace {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+@media (max-width: 950px) { .lab-workspace { grid-template-columns: 1fr; } }
+
+.canvas-box {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border: 3px solid var(--rose-pale);
+  position: relative;
+  overflow: hidden;
+}
+.canvas-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(244,137,162,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.canvas-box canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+}
+
+/* ========== CONTROLS ========== */
+.control-box {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border: 3px solid var(--mint-pale);
+}
+.control-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #5a3f5c;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--rose-light);
+}
+.ctrl-btn {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ctrl-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+.ctrl-btn:active { transform: scale(0.98); }
+.btn-rose {
+  background: linear-gradient(135deg, var(--rose), var(--rose-light));
+  color: white;
+  box-shadow: 0 6px 20px rgba(244,137,162,0.4);
+}
+.btn-mint {
+  background: linear-gradient(135deg, var(--mint), var(--mint-light));
+  color: white;
+  box-shadow: 0 6px 20px rgba(126,202,181,0.4);
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #6d4f60;
+  box-shadow: 0 6px 20px rgba(244,200,122,0.4);
+}
+.btn-lavender {
+  background: linear-gradient(135deg, var(--lavender), var(--lavender-light));
+  color: white;
+  box-shadow: 0 6px 20px rgba(181,163,217,0.4);
+}
+.btn-sky {
+  background: linear-gradient(135deg, var(--sky), var(--sky-light));
+  color: white;
+  box-shadow: 0 6px 20px rgba(142,202,230,0.4);
+}
+.btn-light {
+  background: var(--rose-pale);
+  color: var(--text);
+  border: 2px solid var(--rose-light);
+}
+.btn-danger {
+  background: linear-gradient(135deg, #ff6b6b, #ffa8a8);
+  color: white;
+  box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+}
+
+/* ========== INFO PANEL ========== */
+.info-panel {
+  background: var(--gold-pale);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-top: 15px;
+  border-left: 5px solid var(--gold);
+}
+.info-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #6d4f60;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13.5px;
+  border-bottom: 1px dashed rgba(244,200,122,0.3);
+}
+.info-row:last-child { border-bottom: none; }
+.info-row b {
+  color: #5a3f5c;
+  font-family: 'Courier New', monospace;
+  font-weight: 900;
+}
+
+/* ========== SPEECH BUBBLE ========== */
+.speech {
+  background: linear-gradient(135deg, var(--mint-pale), var(--mint-light));
+  border-radius: 20px;
+  padding: 15px 20px;
+  margin-top: 15px;
+  position: relative;
+  border: 2px solid var(--mint);
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a3b4e;
+  animation: speechPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.speech::before {
+  content: '🧪';
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  font-size: 30px;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
+}
+.speech.danger {
+  background: linear-gradient(135deg, #ffe5e5, #ffc7c7);
+  border-color: #ff6b6b;
+}
+.speech.danger::before { content: '😱'; }
+.speech.happy {
+  background: linear-gradient(135deg, #e8f9d4, #c5edaa);
+  border-color: #7ecab5;
+}
+.speech.happy::before { content: '🎉'; }
+.speech.warning {
+  background: linear-gradient(135deg, #fff3cd, #ffe69c);
+  border-color: var(--gold);
+}
+.speech.warning::before { content: '⚠️'; }
+@keyframes speechPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ========== THEORY ========== */
+.theory-box {
+  background: linear-gradient(135deg, var(--card), var(--sky-light));
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border-left: 6px solid var(--sky);
+  margin-top: 25px;
+}
+.theory-box h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #4a6b7e;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theory-box p { font-size: 14.5px; margin-bottom: 10px; }
+.theory-box ul { padding-left: 25px; margin-top: 10px; }
+.theory-box li { font-size: 14px; margin-bottom: 8px; }
+.formula-cute {
+  background: white;
+  border: 2px dashed var(--sky);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin: 12px 0;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  font-weight: 800;
+  color: #4a6b7e;
+}
+
+/* ========== QUIZ ========== */
+.quiz-intro { text-align: center; margin-bottom: 30px; }
+.quiz-intro h2 {
+  font-size: 32px;
+  color: #5a3f5c;
+  margin-bottom: 10px;
+}
+.quiz-score-bar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: var(--card);
+  padding: 22px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  border: 3px solid var(--rose-light);
+}
+.score-item { text-align: center; }
+.score-item .num {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--rose);
+  font-family: 'Courier New', monospace;
+  line-height: 1;
+}
+.score-item .lbl {
+  font-size: 11px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+.quiz-list { max-width: 900px; margin: 0 auto; }
+.q-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--rose-light);
+  transition: all 0.3s;
+}
+.q-card.correct { border-left-color: var(--mint); background: var(--mint-pale); }
+.q-card.wrong { border-left-color: #ff6b6b; background: #fff0f0; }
+.q-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.q-num {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--rose), var(--rose-light));
+  color: white;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.q-text {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.q-opts { display: flex; flex-direction: column; gap: 10px; }
+.q-opt {
+  padding: 13px 18px;
+  background: var(--rose-pale);
+  border: 2px solid var(--rose-light);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.q-opt:hover {
+  background: var(--rose-light);
+  transform: translateX(5px);
+}
+.q-opt.correct {
+  background: linear-gradient(135deg, #e8f9d4, #c5edaa);
+  border-color: var(--mint);
+  font-weight: 700;
+}
+.q-opt.wrong {
+  background: #ffe5e5;
+  border-color: #ff6b6b;
+}
+.q-opt.disabled { pointer-events: none; opacity: 0.9; }
+.opt-let {
+  font-weight: 900;
+  color: #5a3f5c;
+  flex-shrink: 0;
+}
+.q-explain {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--gold-pale);
+  border-radius: 10px;
+  border-left: 4px solid var(--gold);
+  font-size: 13.5px;
+  display: none;
+}
+.q-explain.show { display: block; animation: sectionIn 0.3s; }
+.q-explain strong { color: #6d4f60; }
+
+/* ========== ESSAY ========== */
+.essay-list { max-width: 900px; margin: 0 auto; }
+.essay-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--lavender);
+}
+.toggle-btn {
+  padding: 11px 24px;
+  background: linear-gradient(135deg, var(--lavender), var(--lavender-light));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+.toggle-btn:hover { transform: translateY(-3px) scale(1.02); }
+.answer-box {
+  margin-top: 16px;
+  padding: 18px;
+  background: var(--mint-pale);
+  border-radius: 12px;
+  border-left: 5px solid var(--mint);
+  font-size: 14.5px;
+  display: none;
+}
+.answer-box.show { display: block; animation: sectionIn 0.4s; }
+.answer-box .label {
+  font-weight: 800;
+  color: #4a7c68;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.answer-box p { margin-bottom: 8px; }
+.answer-box .formula {
+  background: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  margin: 8px 0;
+  border-left: 3px solid var(--mint);
+}
+
+/* ========== FOOTER ========== */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, var(--rose-pale), var(--mint-pale));
+  color: var(--text);
+  font-size: 13px;
+  margin-top: 50px;
+  border-top: 3px dashed var(--rose-light);
+}
+footer .footer-teacher {
+  color: #5a3f5c;
+  font-weight: 800;
+  font-size: 15px;
+  margin-top: 10px;
+}
+footer .heart { color: var(--rose); }
+footer .mascot-small {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 10px;
+  animation: mascotBounce 2s ease-in-out infinite;
+}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:600px) {
+  header { padding: 40px 15px 35px; }
+  .mascot-hero { font-size: 55px; }
+  .lab-main { padding: 25px 15px; }
+  .lab-toolbar h2 { font-size: 17px; }
+  .control-box { padding: 18px; }
+  .q-card { padding: 18px; }
+  .score-item .num { font-size: 26px; }
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+.shake { animation: shakeX 0.4s ease-in-out 2; }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+.wiggle { animation: wiggle 0.5s ease-in-out 2; }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header id="app-header">
+  <div class="bubble-float" style="width:40px;height:40px;left:10%;bottom:-50px;animation-duration:8s;"></div>
+  <div class="bubble-float" style="width:25px;height:25px;left:80%;bottom:-50px;animation-duration:6s;animation-delay:1s;"></div>
+  <div class="bubble-float" style="width:55px;height:55px;left:45%;bottom:-50px;animation-duration:10s;animation-delay:2s;"></div>
+  <div class="bubble-float" style="width:30px;height:30px;left:25%;bottom:-50px;animation-duration:7s;animation-delay:3s;"></div>
+  <div class="sparkle" style="top:20%;left:15%;">✨</div>
+  <div class="sparkle" style="top:30%;right:18%;animation-delay:0.5s;">⭐</div>
+  <div class="sparkle" style="top:70%;left:10%;animation-delay:1s;">✨</div>
+  <div class="sparkle" style="top:60%;right:12%;animation-delay:1.5s;">⭐</div>
+
+  <div class="header-inner">
+    <div class="mascot-hero">🧪</div>
+    <div class="school">🏫 TRƯỜNG THCS TÂN AN HỘI</div>
+    <h1>Phòng Thí Nghiệm Ảo KHTN 8</h1>
+    <p class="subtitle">Chương II: Một số hợp chất thông dụng — Khám phá cùng Bé Cốc!</p>
+    <div class="teacher-tag">
+      <span class="avatar">👩‍🏫</span>
+      <span>GV thực hiện: Trần Phương Đông</span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== NAV ========== -->
+<nav class="nav-bar">
+  <button class="nav-btn active" data-target="dashboard" onclick="goTo('dashboard', this)">🏠 Trang chủ</button>
+  <button class="nav-btn" data-target="lab1" onclick="goTo('lab1', this)">🧪 Nhận biết</button>
+  <button class="nav-btn" data-target="lab2" onclick="goTo('lab2', this)">💧 Pha loãng</button>
+  <button class="nav-btn" data-target="lab3" onclick="goTo('lab3', this)">⚖️ Trung hòa</button>
+  <button class="nav-btn" data-target="lab4" onclick="goTo('lab4', this)">💎 Điều chế muối</button>
+  <button class="nav-btn" data-target="lab5" onclick="goTo('lab5', this)">🌱 Phân bón</button>
+  <button class="nav-btn" data-target="quiz" onclick="goTo('quiz', this)">📝 Quiz</button>
+  <button class="nav-btn" data-target="essay" onclick="goTo('essay', this)">✍️ Tự luận</button>
+</nav>
+
+<!-- ========== MAIN ========== -->
+<main class="lab-main">
+
+  <!-- ========== DASHBOARD ========== -->
+  <section class="lab-section active" id="dashboard">
+    <div class="dashboard-hero">
+      <h2>🌈 Chào bạn nhỏ! Mình là Bé Cốc 🧪</h2>
+      <p>Mình sẽ cùng bạn khám phá Chương II: Acid - Base - Oxide - Muối - Phân bón. Mỗi thí nghiệm đều có mô phỏng dễ thương và kiến thức bổ ích. Chọn một thí nghiệm để bắt đầu nhé!</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-card" onclick="goTo('lab1', document.querySelector('[data-target=lab1]'))">
+        <div class="lab-icon">🧪</div>
+        <h3>Nhận biết Acid - Base - Muối</h3>
+        <p>Dùng quỳ tím và phenolphthalein để phân biệt 3 loại dung dịch!</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="lab-card" onclick="goTo('lab2', document.querySelector('[data-target=lab2]'))">
+        <div class="lab-icon">💧</div>
+        <h3>Pha loãng Acid an toàn</h3>
+        <p>Học cách pha loãng H₂SO₄ đúng cách để không bị bỏng!</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="lab-card" onclick="goTo('lab3', document.querySelector('[data-target=lab3]'))">
+        <div class="lab-icon">⚖️</div>
+        <h3>Phản ứng trung hòa</h3>
+        <p>Nhỏ NaOH vào HCl, xem màu sắc và pH thay đổi kỳ diệu!</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="lab-card" onclick="goTo('lab4', document.querySelector('[data-target=lab4]'))">
+        <div class="lab-icon">💎</div>
+        <h3>Điều chế muối CuSO₄</h3>
+        <p>Tạo ra những tinh thể màu xanh lam tuyệt đẹp từ CuO và H₂SO₄!</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="lab-card" onclick="goTo('lab5', document.querySelector('[data-target=lab5]'))">
+        <div class="lab-icon">🌱</div>
+        <h3>Phân biệt phân bón N-P-K</h3>
+        <p>Thử lửa, thử nước để nhận biết 3 loại phân bón cho cây trồng!</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="lab-card" onclick="goTo('quiz', document.querySelector('[data-target=quiz]'))">
+        <div class="lab-icon">📝</div>
+        <h3>Kiểm tra kiến thức</h3>
+        <p>20 câu hỏi vui để kiểm tra xem bạn đã hiểu bài chưa nhé!</p>
+        <span class="btn-enter">Làm bài →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LAB 1: NHẬN BIẾT ========== -->
+  <section class="lab-section" id="lab1">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>🧪 Nhận biết Acid - Base - Muối</h2>
+      <span class="lab-tag">Thí nghiệm 1</span>
+    </div>
+    <div class="lab-workspace">
+      <div class="canvas-box">
+        <canvas id="canvas1" width="700" height="460"></canvas>
+      </div>
+      <div class="control-box">
+        <div class="control-title">⚙️ Điều khiển thí nghiệm</div>
+        <button class="ctrl-btn btn-rose" onclick="addLitmus()">🧻 Nhỏ quỳ tím vào 3 ống</button>
+        <button class="ctrl-btn btn-mint" onclick="addPhenol()">💗 Nhỏ phenolphthalein</button>
+        <button class="ctrl-btn btn-light" onclick="resetLab1()">🔄 Đặt lại</button>
+        <div class="speech" id="lab1-speech">
+          Chào bạn! Mình có 3 ống nghiệm: HCl, NaOH và NaCl. Hãy nhỏ chất chỉ thị vào để nhận biết nhé!
+        </div>
+        <div class="info-panel">
+          <div class="info-title">📊 Kết quả</div>
+          <div class="info-row"><span>🧪 HCl (acid)</span><b id="l1-hcl">Chưa thử</b></div>
+          <div class="info-row"><span>🧪 NaOH (base)</span><b id="l1-naoh">Chưa thử</b></div>
+          <div class="info-row"><span>🧪 NaCl (muối)</span><b id="l1-nacl">Chưa thử</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-box">
+      <h3>📖 Lý thuyết & Kết luận</h3>
+      <p><b>🧻 Quỳ tím:</b> Chất chỉ thị acid-base phổ biến nhất.</p>
+      <ul>
+        <li>Trong môi trường <b>acid</b> (HCl): quỳ tím hóa <b style="color:#ff6b6b;">đỏ</b></li>
+        <li>Trong môi trường <b>base</b> (NaOH): quỳ tím hóa <b style="color:#4a90e2;">xanh</b></li>
+        <li>Trong môi trường <b>trung tính</b> (NaCl): quỳ tím <b>không đổi màu</b></li>
+      </ul>
+      <p><b>💗 Phenolphthalein:</b> Chất chỉ thị đặc trưng của base.</p>
+      <ul>
+        <li>Trong môi trường <b>base</b> (NaOH): hóa <b style="color:var(--rose);">hồng</b></li>
+        <li>Trong môi trường acid hoặc trung tính: <b>không đổi màu</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== LAB 2: PHA LOÃNG ========== -->
+  <section class="lab-section" id="lab2">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>💧 Pha loãng Acid an toàn</h2>
+      <span class="lab-tag">Thí nghiệm 2</span>
+    </div>
+    <div class="lab-workspace">
+      <div class="canvas-box">
+        <canvas id="canvas2" width="700" height="460"></canvas>
+      </div>
+      <div class="control-box">
+        <div class="control-title">⚙️ Chọn cách pha loãng</div>
+        <button class="ctrl-btn btn-danger" onclick="pourWaterToAcid()">⚠️ Rót NƯỚC vào ACID</button>
+        <button class="ctrl-btn btn-mint" onclick="pourAcidToWater()">✅ Rót ACID vào NƯỚC</button>
+        <button class="ctrl-btn btn-light" onclick="resetLab2()">🔄 Đặt lại</button>
+        <div class="speech" id="lab2-speech">
+          Hôm nay mình cần pha loãng H₂SO₄ đặc. Bạn hãy chọn cách rót an toàn nhé! Nhớ quy tắc vàng đấy!
+        </div>
+        <div class="info-panel">
+          <div class="info-title">📊 Quan sát</div>
+          <div class="info-row"><span>🌡️ Nhiệt độ</span><b id="l2-temp">25°C</b></div>
+          <div class="info-row"><span>💧 Acid trong cốc</span><b id="l2-acid">50 ml</b></div>
+          <div class="info-row"><span>💧 Nước trong cốc</span><b id="l2-water">50 ml</b></div>
+          <div class="info-row"><span>⚠️ Mức nguy hiểm</span><b id="l2-danger">An toàn</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-box">
+      <h3>📖 Quy tắc vàng pha loãng Acid</h3>
+      <p><b style="color:#ff6b6b; font-size:16px;">⚡ RÓT TỪ TỪ ACID VÀO NƯỚC, KHÔNG BAO GIỜ LÀM NGƯỢC LẠI!</b></p>
+      <p><b>Vì sao?</b> Khi H₂SO₄ đặc gặp nước, phản ứng tỏa nhiệt rất mạnh:</p>
+      <div class="formula-cute">H₂SO₄ đặc + H₂O → H₂SO₄ loãng + Q (nhiệt lớn)</div>
+      <ul>
+        <li><b>Nếu rót acid vào nước:</b> nước có khối lượng lớn hấp thụ nhiệt tốt → an toàn ✅</li>
+        <li><b>Nếu rót nước vào acid:</b> nước ít, nhiệt tỏa cục bộ làm nước sôi đột ngột → acid bắn ra ngoài → gây bỏng nặng ❌</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== LAB 3: TRUNG HÒA ========== -->
+  <section class="lab-section" id="lab3">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>⚖️ Phản ứng trung hòa</h2>
+      <span class="lab-tag">Thí nghiệm 3</span>
+    </div>
+    <div class="lab-workspace">
+      <div class="canvas-box">
+        <canvas id="canvas3" width="700" height="460"></canvas>
+      </div>
+      <div class="control-box">
+        <div class="control-title">⚙️ Nhỏ từng giọt NaOH</div>
+        <button class="ctrl-btn btn-rose" onclick="addDrop()">💧 Nhỏ 1 giọt NaOH</button>
+        <button class="ctrl-btn btn-mint" onclick="autoNeutralize()">⚡ Tự động nhỏ</button>
+        <button class="ctrl-btn btn-light" onclick="resetLab3()">🔄 Đặt lại</button>
+        <div class="speech" id="lab3-speech">
+          Cốc đang chứa HCl có quỳ tím hóa đỏ. Mình sẽ nhỏ từng giọt NaOH vào nhé. Xem màu sắc thay đổi thế nào!
+        </div>
+        <div class="info-panel">
+          <div class="info-title">📊 Số liệu</div>
+          <div class="info-row"><span>💧 Số giọt NaOH</span><b id="l3-drops">0</b></div>
+          <div class="info-row"><span>📊 pH</span><b id="l3-ph">1.0</b></div>
+          <div class="info-row"><span>🎨 Màu quỳ tím</span><b id="l3-color">Đỏ</b></div>
+          <div class="info-row"><span>⚖️ Trạng thái</span><b id="l3-state">Acid</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-box">
+      <h3>📖 Phản ứng trung hòa</h3>
+      <p><b>Định nghĩa:</b> Phản ứng trung hòa là phản ứng giữa acid và base, tạo ra muối và nước.</p>
+      <div class="formula-cute">HCl + NaOH → NaCl + H₂O</div>
+      <p><b>Nhận xét:</b></p>
+      <ul>
+        <li>Ban đầu: HCl dư → pH &lt; 7 → quỳ hóa <b style="color:#ff6b6b;">đỏ</b></li>
+        <li>Vừa đủ: pH = 7 → trung tính → quỳ <b style="color:#7ecab5;">tím</b> (màu gốc)</li>
+        <li>NaOH dư: pH &gt; 7 → base → quỳ hóa <b style="color:#4a90e2;">xanh</b></li>
+      </ul>
+      <p><b>Ứng dụng:</b> Trung hòa acid dạ dày (thuốc muối), xử lý đất chua (bón vôi), xử lý nước thải.</p>
+    </div>
+  </section>
+
+  <!-- ========== LAB 4: ĐIỀU CHẾ MUỐI ========== -->
+  <section class="lab-section" id="lab4">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>💎 Điều chế muối CuSO₄</h2>
+      <span class="lab-tag">Thí nghiệm 4</span>
+    </div>
+    <div class="lab-workspace">
+      <div class="canvas-box">
+        <canvas id="canvas4" width="700" height="460"></canvas>
+      </div>
+      <div class="control-box">
+        <div class="control-title">⚙️ Các bước điều chế</div>
+        <button class="ctrl-btn btn-rose" onclick="stepLab4(1)">1️⃣ Cho CuO (đen) vào cốc</button>
+        <button class="ctrl-btn btn-gold" onclick="stepLab4(2)">2️⃣ Rót H₂SO₄ vào</button>
+        <button class="ctrl-btn btn-mint" onclick="stepLab4(3)">3️⃣ Đun nóng (phản ứng)</button>
+        <button class="ctrl-btn btn-lavender" onclick="stepLab4(4)">4️⃣ Làm bay hơi nước</button>
+        <button class="ctrl-btn btn-sky" onclick="stepLab4(5)">5️⃣ Kết tinh CuSO₄</button>
+        <button class="ctrl-btn btn-light" onclick="resetLab4()">🔄 Đặt lại</button>
+        <div class="speech" id="lab4-speech">
+          Hôm nay mình điều chế CuSO₄ - tinh thể xanh lam đẹp lắm! Làm theo 5 bước nhé!
+        </div>
+        <div class="info-panel">
+          <div class="info-title">📊 Trạng thái</div>
+          <div class="info-row"><span>🔢 Bước hiện tại</span><b id="l4-step">0/5</b></div>
+          <div class="info-row"><span>💎 Sản phẩm</span><b id="l4-product">Chưa có</b></div>
+          <div class="info-row"><span>🎨 Màu sắc</span><b id="l4-color">Trong suốt</b></div>
+          <div class="info-row"><span>✨ Tinh thể</span><b id="l4-crystal">0</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-box">
+      <h3>📖 Điều chế muối CuSO₄</h3>
+      <p><b>Phương trình:</b></p>
+      <div class="formula-cute">CuO + H₂SO₄ → CuSO₄ + H₂O</div>
+      <p><b>Các bước thực hiện:</b></p>
+      <ol style="padding-left:25px;">
+        <li>Cho bột CuO (màu đen) vào cốc thủy tinh</li>
+        <li>Rót từ từ dung dịch H₂SO₄ loãng vào</li>
+        <li>Đun nóng nhẹ, khuấy đều → CuO tan dần, dung dịch chuyển <b style="color:#4a90e2;">màu xanh lam</b></li>
+        <li>Lọc bỏ phần không tan (nếu có)</li>
+        <li>Đun bay hơi nước → <b style="color:#4a90e2;">tinh thể CuSO₄.5H₂O</b> màu xanh lam kết tinh</li>
+      </ol>
+      <p><b>Hiện tượng:</b> CuO (đen) tan dần, dung dịch chuyển từ không màu sang xanh lam đặc trưng của ion Cu²⁺.</p>
+    </div>
+  </section>
+
+  <!-- ========== LAB 5: PHÂN BÓN ========== -->
+  <section class="lab-section" id="lab5">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>🌱 Phân biệt phân bón N-P-K</h2>
+      <span class="lab-tag">Thí nghiệm 5</span>
+    </div>
+    <div class="lab-workspace">
+      <div class="canvas-box">
+        <canvas id="canvas5" width="700" height="460"></canvas>
+      </div>
+      <div class="control-box">
+        <div class="control-title">⚙️ Thử nghiệm</div>
+        <p style="font-size:13px; color:var(--text-light); margin-bottom:12px;">Chọn mẫu phân bón:</p>
+        <div style="display:flex; gap:8px; margin-bottom:15px;">
+          <button class="ctrl-btn btn-light" onclick="selectFert(0)" style="margin-bottom:0;flex:1;font-size:12px;padding:10px 5px;">Mẫu 1</button>
+          <button class="ctrl-btn btn-light" onclick="selectFert(1)" style="margin-bottom:0;flex:1;font-size:12px;padding:10px 5px;">Mẫu 2</button>
+          <button class="ctrl-btn btn-light" onclick="selectFert(2)" style="margin-bottom:0;flex:1;font-size:12px;padding:10px 5px;">Mẫu 3</button>
+        </div>
+        <p style="font-size:13px; color:var(--text-light); margin-bottom:12px;">Thử nghiệm:</p>
+        <button class="ctrl-btn btn-rose" onclick="testSolubility()">💧 Thử tan trong nước</button>
+        <button class="ctrl-btn btn-gold" onclick="testFlame()">🔥 Thử đốt trên lửa</button>
+        <button class="ctrl-btn btn-mint" onclick="testAgNO3()">🧪 Thử với AgNO₃</button>
+        <button class="ctrl-btn btn-light" onclick="resetLab5()">🔄 Đặt lại</button>
+        <div class="speech" id="lab5-speech">
+          Có 3 mẫu phân bón: đạm (N), lân (P), kali (K). Hãy thử nghiệm để nhận biết từng mẫu nhé!
+        </div>
+        <div class="info-panel">
+          <div class="info-title">📊 Kết quả thử</div>
+          <div class="info-row"><span>💧 Tan trong nước</span><b id="l5-sol">Chưa thử</b></div>
+          <div class="info-row"><span>🔥 Màu ngọn lửa</span><b id="l5-flame">Chưa thử</b></div>
+          <div class="info-row"><span>🧪 Với AgNO₃</span><b id="l5-ag">Chưa thử</b></div>
+          <div class="info-row"><span>🌱 Kết luận</span><b id="l5-result">Chưa xác định</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-box">
+      <h3>📖 Phân bón hóa học</h3>
+      <p><b>3 loại phân bón chính:</b></p>
+      <ul>
+        <li>🌱 <b>Phân đạm (N):</b> Urea CO(NH₂)₂, NH₄NO₃ — giúp cây phát triển lá, thân</li>
+        <li>🌸 <b>Phân lân (P):</b> Ca(H₂PO₄)₂ — giúp cây ra hoa, kết quả, phát triển rễ</li>
+        <li>🌾 <b>Phân kali (K):</b> KCl, K₂SO₄ — giúp cây cứng cáp, chín nhanh, chống sâu bệnh</li>
+      </ul>
+      <p><b>Cách nhận biết đơn giản:</b></p>
+      <ul>
+        <li><b>Thử đốt:</b> Kali cháy cho ngọn lửa <b style="color:#9c27b0;">tím</b>, canxi cho lửa <b style="color:#ff5722;">đỏ cam</b></li>
+        <li><b>Thử AgNO₃:</b> Phân KCl tạo kết tủa <b>trắng</b> (AgCl)</li>
+        <li><b>Thử NaOH:</b> Phân đạm NH₄⁺ giải phóng khí NH₃ (mùi khai)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== QUIZ ========== -->
+  <section class="lab-section" id="quiz">
+    <div class="quiz-intro">
+      <h2>📝 Bé Cốc đố bạn!</h2>
+      <p style="color:var(--text-light);">20 câu hỏi vui về Acid - Base - Oxide - Muối - Phân bón</p>
+    </div>
+    <div class="quiz-score-bar">
+      <div class="score-item"><div class="num" id="quiz-correct">0</div><div class="lbl">✅ Đúng</div></div>
+      <div class="score-item"><div class="num" id="quiz-wrong">0</div><div class="lbl">❌ Sai</div></div>
+      <div class="score-item"><div class="num" id="quiz-total">20</div><div class="lbl">📋 Tổng</div></div>
+      <div class="score-item"><div class="num" id="quiz-percent">0%</div><div class="lbl">📊 Hoàn thành</div></div>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <button class="ctrl-btn btn-light" onclick="resetQuiz()" style="display:inline-flex;width:auto;">🔄 Làm lại từ đầu</button>
+    </div>
+    <div class="quiz-list" id="quiz-list"></div>
+  </section>
+
+  <!-- ========== ESSAY ========== -->
+  <section class="lab-section" id="essay">
+    <div class="quiz-intro">
+      <h2>✍️ Câu hỏi tự luận</h2>
+      <p style="color:var(--text-light);">Nhấn "Xem lời giải" để đối chiếu bài làm</p>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <button class="ctrl-btn btn-light" onclick="toggleAllEssays(true)" style="display:inline-flex;width:auto;margin-right:8px;">👁️ Hiện tất cả</button>
+      <button class="ctrl-btn btn-light" onclick="toggleAllEssays(false)" style="display:inline-flex;width:auto;">🙈 Ẩn tất cả</button>
+    </div>
+    <div class="essay-list" id="essay-list"></div>
+  </section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <span class="mascot-small">🧪</span>
+  <p>Phòng Thí Nghiệm Ảo KHTN 8 — Chương II: Một số hợp chất thông dụng</p>
+  <p class="footer-teacher">GV thực hiện: Trần Phương Đông — Trường THCS Tân An Hội</p>
+  <p style="margin-top:8px; font-size:11px; opacity:0.7;">Made with <span class="heart">♥</span> for Education</p>
+</footer>
+
+<script>
+// ========== NAVIGATION ==========
+function goTo(id, btn) {
+  document.querySelectorAll('.lab-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    const t = document.querySelector(`[data-target="${id}"]`);
+    if (t) t.classList.add('active');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  
+  if (id === 'lab1') drawLab1();
+  else if (id === 'lab2') drawLab2();
+  else if (id === 'lab3') drawLab3();
+  else if (id === 'lab4') drawLab4();
+  else if (id === 'lab5') drawLab5();
+  else if (id === 'quiz') renderQuiz();
+  else if (id === 'essay') renderEssay();
+}
+
+function goHome() {
+  goTo('dashboard', document.querySelector('[data-target=dashboard]'));
+}
+
+// ========== CUTE BEAKER FACE ==========
+function drawBeakerFace(ctx, x, y, mood = 'happy') {
+  ctx.save();
+  // Eyes
+  ctx.fillStyle = 'white';
+  ctx.beginPath();
+  ctx.arc(x - 15, y - 8, 9, 0, Math.PI * 2);
+  ctx.arc(x + 15, y - 8, 9, 0, Math.PI * 2);
+  ctx.fill();
+  
+  ctx.fillStyle = '#3a2a3e';
+  if (mood === 'surprised') {
+    ctx.beginPath();
+    ctx.arc(x - 15, y - 8, 4, 0, Math.PI * 2);
+    ctx.arc(x + 15, y - 8, 4, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (mood === 'happy' || mood === 'wink') {
+    // Happy eyes (curved)
+    ctx.strokeStyle = '#3a2a3e';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(x - 15, y - 8, 5, Math.PI + 0.3, Math.PI * 2 - 0.3);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x + 15, y - 8, 5, Math.PI + 0.3, Math.PI * 2 - 0.3);
+    ctx.stroke();
+  } else {
+    // Normal
+    ctx.beginPath();
+    ctx.arc(x - 14, y - 8, 4, 0, Math.PI * 2);
+    ctx.arc(x + 16, y - 8, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  
+  // Blush
+  ctx.fillStyle = 'rgba(255, 150, 180, 0.6)';
+  ctx.beginPath();
+  ctx.arc(x - 28, y + 8, 6, 0, Math.PI * 2);
+  ctx.arc(x + 28, y + 8, 6, 0, Math.PI * 2);
+  ctx.fill();
+  
+  // Mouth
+  ctx.strokeStyle = '#3a2a3e';
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  if (mood === 'happy' || mood === 'wink') {
+    ctx.arc(x, y + 12, 10, 0.15, Math.PI - 0.15);
+  } else if (mood === 'surprised') {
+    ctx.arc(x, y + 18, 5, 0, Math.PI * 2);
+  } else if (mood === 'sad') {
+    ctx.arc(x, y + 25, 10, Math.PI + 0.3, Math.PI * 2 - 0.3);
+  } else {
+    ctx.moveTo(x - 8, y + 15);
+    ctx.lineTo(x + 8, y + 15);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+// =========================================
+// ========== LAB 1: NHẬN BIẾT ============
+// =========================================
+let lab1 = { litmus: false, phenol: false };
+
+function drawLab1() {
+  const c = document.getElementById('canvas1');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  
+  // Background
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#fff0f3');
+  bg.addColorStop(1, '#fce4ec');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  
+  // Table
+  ctx.fillStyle = '#d4a574';
+  ctx.fillRect(0, H - 80, W, 80);
+  ctx.fillStyle = '#b8845a';
+  ctx.fillRect(0, H - 80, W, 8);
+  // Wood grain
+  ctx.strokeStyle = 'rgba(180,132,90,0.4)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 10; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, H - 70 + i * 7);
+    ctx.lineTo(W, H - 70 + i * 7);
+    ctx.stroke();
+  }
+  
+  // Wooden rack
+  ctx.fillStyle = '#a0704a';
+  ctx.fillRect(130, H - 200, 440, 120);
+  ctx.fillStyle = '#8a5f3f';
+  ctx.fillRect(130, H - 200, 440, 10);
+  ctx.fillRect(130, H - 120, 440, 10);
+  
+  // 3 test tubes
+  const tubes = [
+    { x: 220, name: 'HCl', color: '#f0f0f0', state: 'acid', result: 'acid' },
+    { x: 350, name: 'NaOH', color: '#f0f0f0', state: 'base', result: 'base' },
+    { x: 480, name: 'NaCl', color: '#f0f0f0', state: 'neutral', result: 'neutral' }
+  ];
+  
+  tubes.forEach((t, i) => {
+    // Test tube body
+    const tubeTop = H - 320;
+    const tubeBottom = H - 100;
+    const tubeW = 60;
+    
+    // Glass
+    ctx.fillStyle = 'rgba(200, 230, 255, 0.2)';
+    ctx.beginPath();
+    ctx.moveTo(t.x - tubeW/2, tubeTop);
+    ctx.lineTo(t.x - tubeW/2, tubeBottom - 30);
+    ctx.arc(t.x, tubeBottom - 30, tubeW/2, Math.PI, 0, true);
+    ctx.lineTo(t.x + tubeW/2, tubeTop);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Liquid color based on state
+    let liquidColor = '#f0f0f0';
+    if (lab1.litmus) {
+      if (t.state === 'acid') liquidColor = '#ff5252';
+      else if (t.state === 'base') liquidColor = '#4a90e2';
+      else liquidColor = '#d0c8d8';
+    }
+    if (lab1.phenol) {
+      if (t.state === 'base') liquidColor = '#ff85a1';
+    }
+    
+    // Liquid
+    const liquidTop = H - 260;
+    ctx.fillStyle = liquidColor;
+    ctx.beginPath();
+    ctx.moveTo(t.x - tubeW/2 + 4, liquidTop);
+    ctx.lineTo(t.x - tubeW/2 + 4, tubeBottom - 30);
+    ctx.arc(t.x, tubeBottom - 30, tubeW/2 - 4, Math.PI, 0, true);
+    ctx.lineTo(t.x + tubeW/2 - 4, liquidTop);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Liquid surface wave
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = t.x - tubeW/2 + 6; x < t.x + tubeW/2 - 6; x += 3) {
+      const wy = liquidTop + Math.sin(x * 0.3 + Date.now() * 0.003) * 1.5;
+      if (x === t.x - tubeW/2 + 6) ctx.moveTo(x, wy);
+      else ctx.lineTo(x, wy);
+    }
+    ctx.stroke();
+    
+    // Glass outline
+    ctx.strokeStyle = 'rgba(150, 180, 210, 0.7)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(t.x - tubeW/2, tubeTop);
+    ctx.lineTo(t.x - tubeW/2, tubeBottom - 30);
+    ctx.arc(t.x, tubeBottom - 30, tubeW/2, Math.PI, 0, true);
+    ctx.lineTo(t.x + tubeW/2, tubeTop);
+    ctx.stroke();
+    
+    // Glass highlight
+    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.fillRect(t.x - tubeW/2 + 6, tubeTop + 10, 6, tubeBottom - tubeTop - 50);
+    
+    // Rim
+    ctx.strokeStyle = 'rgba(150, 180, 210, 0.9)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(t.x, tubeTop, tubeW/2, 6, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    
+    // Beaker face on liquid
+    drawBeakerFace(ctx, t.x, liquidTop + 40, 
+      (lab1.litmus || lab1.phenol) ? 'happy' : 'normal');
+    
+    // Label
+    ctx.fillStyle = '#5a3f5c';
+    ctx.font = 'bold 16px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText(t.name, t.x, H - 40);
+  });
+  
+  // Title
+  ctx.fillStyle = '#5a3f5c';
+  ctx.font = 'bold 18px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('🧪 NHẬN BIẾT 3 DUNG DỊCH', W/2, 40);
+  
+  // Instruction
+  ctx.font = '13px Segoe UI';
+  ctx.fillStyle = 'rgba(90,63,92,0.7)';
+  if (!lab1.litmus && !lab1.phenol) {
+    ctx.fillText('👆 Nhấn "Nhỏ quỳ tím" hoặc "Nhỏ phenolphthalein" để bắt đầu', W/2, 65);
+  } else {
+    ctx.fillText('✨ Quan sát màu sắc để nhận biết từng dung dịch!', W/2, 65);
+  }
+}
+
+function addLitmus() {
+  lab1.litmus = true;
+  drawLab1();
+  
+  document.getElementById('l1-hcl').textContent = 'Quỳ hóa đỏ';
+  document.getElementById('l1-hcl').style.color = '#ff5252';
+  document.getElementById('l1-naoh').textContent = 'Quỳ hóa xanh';
+  document.getElementById('l1-naoh').style.color = '#4a90e2';
+  document.getElementById('l1-nacl').textContent = 'Quỳ không đổi';
+  document.getElementById('l1-nacl').style.color = '#8b7a90';
+  
+  const speech = document.getElementById('lab1-speech');
+  speech.className = 'speech happy';
+  speech.innerHTML = '🎉 Tuyệt vời! Quỳ tím đã giúp ta phân biệt: HCl làm quỳ hóa đỏ (acid), NaOH hóa xanh (base), NaCl không đổi màu (trung tính)!';
+}
+
+function addPhenol() {
+  lab1.phenol = true;
+  lab1.litmus = true;
+  drawLab1();
+  
+  document.getElementById('l1-hcl').textContent = 'Đỏ, phenol không đổi';
+  document.getElementById('l1-naoh').textContent = 'Xanh, phenol hóa hồng';
+  document.getElementById('l1-nacl').textContent = 'Không đổi, phenol không đổi';
+  
+  const speech = document.getElementById('lab1-speech');
+  speech.className = 'speech happy';
+  speech.innerHTML = '💗 Phenolphthalein hóa hồng trong NaOH — đây là chỉ thị đặc trưng của base! Trong HCl và NaCl, phenol vẫn không màu.';
+}
+
+function resetLab1() {
+  lab1 = { litmus: false, phenol: false };
+  document.getElementById('l1-hcl').textContent = 'Chưa thử';
+  document.getElementById('l1-hcl').style.color = '';
+  document.getElementById('l1-naoh').textContent = 'Chưa thử';
+  document.getElementById('l1-naoh').style.color = '';
+  document.getElementById('l1-nacl').textContent = 'Chưa thử';
+  document.getElementById('l1-nacl').style.color = '';
+  const speech = document.getElementById('lab1-speech');
+  speech.className = 'speech';
+  speech.innerHTML = 'Chào bạn! Mình có 3 ống nghiệm: HCl, NaOH và NaCl. Hãy nhỏ chất chỉ thị vào để nhận biết nhé!';
+  drawLab1();
+}
+
+// =========================================
+// ========== LAB 2: PHA LOÃNG ============
+// =========================================
+let lab2 = {
+  animation: null,
+  pouring: null,
+  temp: 25,
+  acidAmount: 50,
+  waterAmount: 50,
+  steam: [],
+  splash: [],
+  danger: false,
+  done: false
+};
+
+function drawLab2() {
+  const c = document.getElementById('canvas2');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  
+  // Background
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#eaf9f4');
+  bg.addColorStop(1, '#bce5d8');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  
+  // Table
+  ctx.fillStyle = '#d4a574';
+  ctx.fillRect(0, H - 80, W, 80);
+  ctx.fillStyle = '#b8845a';
+  ctx.fillRect(0, H - 80, W, 8);
+  
+  // Beaker
+  const bX = W/2 - 100;
+  const bY = H - 320;
+  const bW = 200;
+  const bH = 240;
+  
+  // Beaker glass
+  ctx.fillStyle = 'rgba(200, 230, 255, 0.15)';
+  ctx.fillRect(bX, bY, bW, bH);
+  
+  // Liquid (mixed color)
+  const totalLiquid = lab2.acidAmount + lab2.waterAmount;
+  const liquidHeight = Math.min(200, totalLiquid * 1.5);
+  const liquidY = bY + bH - liquidHeight;
+  
+  // Color: acid is yellow-ish when mixed
+  const acidRatio = lab2.acidAmount / Math.max(totalLiquid, 1);
+  const r = Math.floor(240 + (255 - 240) * acidRatio);
+  const g = Math.floor(250 - (250 - 220) * acidRatio);
+  const b = Math.floor(245 - (245 - 180) * acidRatio);
+  
+  const liquidGrad = ctx.createLinearGradient(0, liquidY, 0, bY + bH);
+  liquidGrad.addColorStop(0, `rgba(${r},${g},${b},0.85)`);
+  liquidGrad.addColorStop(1, `rgba(${r-20},${g-10},${b-40},0.95)`);
+  ctx.fillStyle = liquidGrad;
+  ctx.fillRect(bX + 5, liquidY, bW - 10, liquidHeight);
+  
+  // Bubbles in liquid (if reaction)
+  if (lab2.danger) {
+    for (let i = 0; i < 15; i++) {
+      const bx = bX + 20 + Math.random() * (bW - 40);
+      const by = liquidY + 20 + Math.random() * (liquidHeight - 40);
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.beginPath();
+      ctx.arc(bx, by, 3 + Math.random() * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  
+  // Water surface wave
+  ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let x = bX + 5; x < bX + bW - 5; x += 4) {
+    const wy = liquidY + Math.sin(x * 0.2 + Date.now() * 0.005) * 2;
+    if (x === bX + 5) ctx.moveTo(x, wy);
+    else ctx.lineTo(x, wy);
+  }
+  ctx.stroke();
+  
+  // Cute face
+  const mood = lab2.danger ? 'surprised' : lab2.done ? 'happy' : 'normal';
+  drawBeakerFace(ctx, W/2, liquidY + 60, mood);
+  
+  // Beaker outline
+  ctx.strokeStyle = 'rgba(150, 180, 210, 0.7)';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(bX, bY);
+  ctx.lineTo(bX, bY + bH);
+  ctx.lineTo(bX + bW, bY + bH);
+  ctx.lineTo(bX + bW, bY);
+  ctx.stroke();
+  
+  // Rim
+  ctx.beginPath();
+  ctx.ellipse(W/2, bY, bW/2, 8, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  
+  // Glass highlight
+  ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.fillRect(bX + 12, bY + 15, 8, bH - 30);
+  
+  // Steam
+  lab2.steam.forEach(s => {
+    ctx.fillStyle = `rgba(255,255,255,${s.life * 0.7})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  
+  // Splash (danger)
+  lab2.splash.forEach(s => {
+    ctx.fillStyle = s.color;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  
+  // Bottles
+  // Acid bottle (left)
+  drawBottle(ctx, bX - 150, H - 280, 'H₂SO₄', '#ffe0e0', '#ff6b6b');
+  // Water bottle (right)
+  drawBottle(ctx, bX + bW + 50, H - 280, 'H₂O', '#e0f0ff', '#4a90e2');
+  
+  // Pour animation
+  if (lab2.pouring) {
+    const p = lab2.pouring;
+    const t = (Date.now() - p.start) / 1000;
+    if (t < p.duration) {
+      const ratio = t / p.duration;
+      const startX = p.fromX;
+      const startY = p.fromY;
+      const endX = W/2;
+      const endY = bY + 20;
+      
+      // Draw pour stream
+      const midX = (startX + endX) / 2;
+      const midY = Math.min(startY, endY) - 20;
+      const cx = midX + Math.sin(ratio * Math.PI) * 40;
+      const cy = (startY + endY) / 2;
+      
+      const curX = startX + (endX - startX) * ratio;
+      const curY = startY + (endY - startY) * ratio;
+      
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.quadraticCurveTo(cx, cy, curX, curY);
+      ctx.stroke();
+      
+      // Droplets
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  
+  // Title
+  ctx.fillStyle = '#4a7c68';
+  ctx.font = 'bold 18px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('💧 PHA LOÃNG H₂SO₄ ĐẶC', W/2, 40);
+  
+  // Instruction
+  ctx.font = '13px Segoe UI';
+  ctx.fillStyle = 'rgba(74,124,104,0.8)';
+  if (!lab2.done) {
+    ctx.fillText('👆 Chọn cách rót an toàn!', W/2, 65);
+  } else if (lab2.danger) {
+    ctx.fillStyle = '#ff6b6b';
+    ctx.fillText('⚠️ NGUY HIỂM! Acid bắn ra ngoài!', W/2, 65);
+  } else {
+    ctx.fillStyle = '#4a7c68';
+    ctx.fillText('✅ An toàn! Acid được pha loãng đúng cách!', W/2, 65);
+  }
+  
+  // Temp display
+  if (lab2.temp > 30) {
+    ctx.fillStyle = lab2.temp > 70 ? '#ff6b6b' : '#f4a261';
+    ctx.font = 'bold 20px Segoe UI';
+    ctx.textAlign = 'right';
+    ctx.fillText('🌡️ ' + Math.round(lab2.temp) + '°C', W - 20, 40);
+  }
+}
+
+function drawBottle(ctx, x, y, label, liquidColor, capColor) {
+  // Bottle body
+  ctx.fillStyle = 'rgba(200, 230, 255, 0.3)';
+  ctx.beginPath();
+  ctx.roundRect(x, y, 80, 160, 15);
+  ctx.fill();
+  
+  // Liquid inside
+  ctx.fillStyle = liquidColor;
+  ctx.beginPath();
+  ctx.roundRect(x + 8, y + 60, 64, 95, 10);
+  ctx.fill();
+  
+  // Glass outline
+  ctx.strokeStyle = 'rgba(150, 180, 210, 0.7)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(x, y, 80, 160, 15);
+  ctx.stroke();
+  
+  // Cap
+  ctx.fillStyle = capColor;
+  ctx.beginPath();
+  ctx.roundRect(x + 20, y - 15, 40, 25, 5);
+  ctx.fill();
+  
+  // Label
+  ctx.fillStyle = 'white';
+  ctx.fillRect(x + 10, y + 80, 60, 30);
+  ctx.strokeStyle = capColor;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x + 10, y + 80, 60, 30);
+  
+  ctx.fillStyle = capColor;
+  ctx.font = 'bold 14px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, x + 40, y + 100);
+  
+  // Highlight
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.fillRect(x + 12, y + 20, 6, 100);
+}
+
+// Polyfill roundRect
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    if (w < 2*r) r = w/2;
+    if (h < 2*r) r = h/2;
+    this.moveTo(x+r, y);
+    this.arcTo(x+w, y, x+w, y+h, r);
+    this.arcTo(x+w, y+h, x, y+h, r);
+    this.arcTo(x, y+h, x, y, r);
+    this.arcTo(x, y, x+w, y, r);
+    this.closePath();
+    return this;
+  };
+}
+
+let lab2Anim = null;
+
+function startLab2Anim() {
+  if (lab2Anim) return;
+  function loop() {
+    // Update steam
+    lab2.steam.forEach(s => {
+      s.y -= s.vy;
+      s.life -= 0.01;
+      s.size += 0.1;
+    });
+    lab2.steam = lab2.steam.filter(s => s.life > 0);
+    
+    // Update splash
+    lab2.splash.forEach(s => {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.vy += 0.3;
+    });
+    lab2.splash = lab2.splash.filter(s => s.y < 460);
+    
+    // Pour animation update
+    if (lab2.pouring) {
+      const t = (Date.now() - lab2.pouring.start) / 1000;
+      if (t >= lab2.pouring.duration) {
+        if (lab2.pouring.onComplete) lab2.pouring.onComplete();
+        lab2.pouring = null;
+      }
+    }
+    
+    drawLab2();
+    lab2Anim = requestAnimationFrame(loop);
+  }
+  lab2Anim = requestAnimationFrame(loop);
+}
+
+function pourWaterToAcid() {
+  if (lab2.done) return;
+  const c = document.getElementById('canvas2');
+  const W = c.width;
+  lab2.pouring = {
+    start: Date.now(),
+    duration: 1.5,
+    fromX: W/2 + 150,
+    fromY: 200,
+    color: '#4a90e2',
+    onComplete: () => {
+      lab2.acidAmount = 100;
+      lab2.temp = 95;
+      lab2.danger = true;
+      lab2.done = true;
+      // Splash
+      for (let i = 0; i < 25; i++) {
+        lab2.splash.push({
+          x: W/2 + (Math.random() - 0.5) * 200,
+          y: 300 + Math.random() * 100,
+          vx: (Math.random() - 0.5) * 8,
+          vy: -5 - Math.random() * 5,
+          r: 3 + Math.random() * 4,
+          color: '#ff85a1'
+        });
+      }
+      // Steam
+      for (let i = 0; i < 15; i++) {
+        lab2.steam.push({
+          x: W/2 + (Math.random() - 0.5) * 100,
+          y: 280 + Math.random() * 50,
+          vy: 1 + Math.random() * 2,
+          size: 5 + Math.random() * 10,
+          life: 1
+        });
+      }
+      
+      document.getElementById('l2-temp').textContent = '95°C';
+      document.getElementById('l2-temp').style.color = '#ff6b6b';
+      document.getElementById('l2-acid').textContent = '100 ml';
+      document.getElementById('l2-water').textContent = '0 ml';
+      document.getElementById('l2-danger').textContent = 'NGUY HIỂM!';
+      document.getElementById('l2-danger').style.color = '#ff6b6b';
+      
+      const speech = document.getElementById('lab2-speech');
+      speech.className = 'speech danger';
+      speech.innerHTML = '😱 Ôi không! Khi rót NƯỚC vào ACID đặc, phản ứng tỏa nhiệt cục bộ làm nước sôi đột ngột và acid bắn ra ngoài! Đây là cách làm RẤT NGUY HIỂM!';
+    }
+  };
+  startLab2Anim();
+}
+
+function pourAcidToWater() {
+  if (lab2.done) return;
+  const c = document.getElementById('canvas2');
+  const W = c.width;
+  lab2.pouring = {
+    start: Date.now(),
+    duration: 1.5,
+    fromX: W/2 - 150,
+    fromY: 200,
+    color: '#ff6b6b',
+    onComplete: () => {
+      lab2.acidAmount = 100;
+      lab2.temp = 45;
+      lab2.danger = false;
+      lab2.done = true;
+      
+      // Small steam (safe)
+      for (let i = 0; i < 5; i++) {
+        lab2.steam.push({
+          x: W/2 + (Math.random() - 0.5) * 60,
+          y: 280 + Math.random() * 30,
+          vy: 0.8 + Math.random() * 1,
+          size: 4 + Math.random() * 6,
+          life: 0.8
+        });
+      }
+      
+      document.getElementById('l2-temp').textContent = '45°C';
+      document.getElementById('l2-temp').style.color = '#4a7c68';
+      document.getElementById('l2-acid').textContent = '0 ml';
+      document.getElementById('l2-water').textContent = '100 ml';
+      document.getElementById('l2-danger').textContent = 'An toàn ✅';
+      document.getElementById('l2-danger').style.color = '#4a7c68';
+      
+      const speech = document.getElementById('lab2-speech');
+      speech.className = 'speech happy';
+      speech.innerHTML = '✅ Rất tốt! Khi rót từ từ ACID vào NƯỚC, nước có khối lượng lớn hấp thụ nhiệt tốt → an toàn. Đây là quy tắc vàng: "Rót từ từ acid vào nước, không làm ngược lại!"';
+    }
+  };
+  startLab2Anim();
+}
+
+function resetLab2() {
+  lab2 = {
+    pouring: null,
+    temp: 25,
+    acidAmount: 50,
+    waterAmount: 50,
+    steam: [],
+    splash: [],
+    danger: false,
+    done: false
+  };
+  document.getElementById('l2-temp').textContent = '25°C';
+  document.getElementById('l2-temp').style.color = '';
+  document.getElementById('l2-acid').textContent = '50 ml';
+  document.getElementById('l2-water').textContent = '50 ml';
+  document.getElementById('l2-danger').textContent = 'An toàn';
+  document.getElementById('l2-danger').style.color = '';
+  const speech = document.getElementById('lab2-speech');
+  speech.className = 'speech';
+  speech.innerHTML = 'Hôm nay mình cần pha loãng H₂SO₄ đặc. Bạn hãy chọn cách rót an toàn nhé! Nhớ quy tắc vàng đấy!';
+  if (lab2Anim) { cancelAnimationFrame(lab2Anim); lab2Anim = null; }
+  drawLab2();
+}
+
+// =========================================
+// ========== LAB 3: TRUNG HÒA ============
+// =========================================
+let lab3 = {
+  drops: 0,
+  animating: false,
+  dropY: 0,
+  dropActive: false
+};
+
+function drawLab3() {
+  const c = document.getElementById('canvas3');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  
+  // Background
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#fff8e6');
+  bg.addColorStop(1, '#fce4b5');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  
+  // Table
+  ctx.fillStyle = '#d4a574';
+  ctx.fillRect(0, H - 80, W, 80);
+  ctx.fillStyle = '#b8845a';
+  ctx.fillRect(0, H - 80, W, 8);
+  
+  // Beaker
+  const bX = W/2 - 100;
+  const bY = H - 340;
+  const bW = 200;
+  const bH = 260;
+  
+  // Liquid color based on pH
+  const ph = Math.max(1, 14 - lab3.drops * 1.3);
+  const color = phColor(ph);
+  
+  // Beaker glass
+  ctx.fillStyle = 'rgba(200, 230, 255, 0.15)';
+  ctx.fillRect(bX, bY, bW, bH);
+  
+  // Liquid
+  const liquidY = bY + 80;
+  const liquidH = bH - 85;
+  
+  const liquidGrad = ctx.createLinearGradient(0, liquidY, 0, bY + bH);
+  liquidGrad.addColorStop(0, color.light);
+  liquidGrad.addColorStop(1, color.dark);
+  ctx.fillStyle = liquidGrad;
+  ctx.fillRect(bX + 5, liquidY, bW - 10, liquidH);
+  
+  // Bubbles (if reaction happening)
+  if (lab3.dropActive) {
+    for (let i = 0; i < 8; i++) {
+      const bx = bX + 30 + Math.random() * (bW - 60);
+      const by = liquidY + 40 + Math.random() * (liquidH - 40);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.beginPath();
+      ctx.arc(bx, by, 2 + Math.random() * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  
+  // Liquid surface wave
+  ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let x = bX + 5; x < bX + bW - 5; x += 4) {
+    const wy = liquidY + Math.sin(x * 0.2 + Date.now() * 0.005) * 2;
+    if (x === bX + 5) ctx.moveTo(x, wy);
+    else ctx.lineTo(x, wy);
+  }
+  ctx.stroke();
+  
+  // Cute face
+  let mood = 'normal';
+  if (ph < 4) mood = 'surprised';
+  else if (ph > 10) mood = 'happy';
+  else if (ph > 6 && ph < 8) mood = 'happy';
+  drawBeakerFace(ctx, W/2, liquidY + 60, mood);
+  
+  // Beaker outline
+  ctx.strokeStyle = 'rgba(150, 180, 210, 0.7)';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(bX, bY);
+  ctx.lineTo(bX, bY + bH);
+  ctx.lineTo(bX + bW, bY + bH);
+  ctx.lineTo(bX + bW, bY);
+  ctx.stroke();
+  
+  // Rim
+  ctx.beginPath();
+  ctx.ellipse(W/2, bY, bW/2, 8, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  
+  // Glass highlight
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.fillRect(bX + 12, bY + 15, 8, bH - 30);
+  
+  // Burette (NaOH container)
+  const burX = W/2 + 150;
+  const burY = 80;
+  const burW = 40;
+  const burH = 260;
+  
+  ctx.fillStyle = 'rgba(200, 230, 255, 0.3)';
+  ctx.fillRect(burX, burY, burW, burH);
+  ctx.strokeStyle = 'rgba(150, 180, 210, 0.8)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(burX, burY, burW, burH);
+  
+  // Liquid in burette (blue NaOH)
+  ctx.fillStyle = '#8ecae6';
+  ctx.fillRect(burX + 3, burY + 40, burW - 6, burH - 45);
+  
+  // Burette tip
+  ctx.fillStyle = 'rgba(200, 230, 255, 0.5)';
+  ctx.beginPath();
+  ctx.moveTo(burX + 15, burY + burH);
+  ctx.lineTo(burX + 25, burY + burH);
+  ctx.lineTo(burX + 22, burY + burH + 25);
+  ctx.lineTo(burX + 18, burY + burH + 25);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(150, 180, 210, 0.8)';
+  ctx.stroke();
+  
+  // Drop animation
+  if (lab3.dropActive) {
+    const dropY = lab3.dropY;
+    ctx.fillStyle = '#8ecae6';
+    ctx.beginPath();
+    ctx.ellipse(burX + 20, dropY, 5, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#4a90e2';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+  
+  // Burette label
+  ctx.fillStyle = '#4a6b7e';
+  ctx.font = 'bold 14px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('NaOH', burX + burW/2, burY - 15);
+  
+  // pH meter (left side)
+  const meterX = 80;
+  const meterY = 100;
+  const meterW = 100;
+  const meterH = 150;
+  
+  ctx.fillStyle = 'white';
+  ctx.beginPath();
+  ctx.roundRect(meterX, meterY, meterW, meterH, 12);
+  ctx.fill();
+  ctx.strokeStyle = '#5a3f5c';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  
+  ctx.fillStyle = '#5a3f5c';
+  ctx.font = 'bold 12px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('pH METER', meterX + meterW/2, meterY + 20);
+  
+  // pH value
+  ctx.fillStyle = color.dark;
+  ctx.font = 'bold 32px Courier New';
+  ctx.fillText(ph.toFixed(1), meterX + meterW/2, meterY + 65);
+  
+  // pH color bar
+  for (let i = 0; i < 14; i++) {
+    const c2 = phColor(i + 1);
+    ctx.fillStyle = c2.light;
+    ctx.fillRect(meterX + 10 + i * 6, meterY + 90, 6, 20);
+  }
+  
+  // pH indicator
+  ctx.strokeStyle = 'red';
+  ctx.lineWidth = 3;
+  const indicatorX = meterX + 10 + (ph - 1) * 6 + 3;
+  ctx.beginPath();
+  ctx.moveTo(indicatorX, meterY + 85);
+  ctx.lineTo(indicatorX, meterY + 115);
+  ctx.stroke();
+  
+  ctx.fillStyle = color.dark;
+  ctx.font = 'bold 12px Segoe UI';
+  ctx.fillText(color.name, meterX + meterW/2, meterY + 135);
+  
+  // Title
+  ctx.fillStyle = '#6d4f60';
+  ctx.font = 'bold 18px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('⚖️ PHẢN ỨNG TRUNG HÒA HCl + NaOH', W/2, 40);
+  
+  // Instruction
+  ctx.font = '13px Segoe UI';
+  ctx.fillStyle = 'rgba(109,79,96,0.7)';
+  if (lab3.drops === 0) {
+    ctx.fillText('👆 Nhấn "Nhỏ 1 giọt NaOH" để bắt đầu!', W/2, 65);
+  } else if (ph > 6.5 && ph < 7.5) {
+    ctx.fillStyle = '#4a7c68';
+    ctx.fillText('✅ Vừa đủ! Phản ứng trung hòa hoàn toàn!', W/2, 65);
+  } else if (ph > 8) {
+    ctx.fillStyle = '#4a90e2';
+    ctx.fillText('🔵 NaOH dư — môi trường base!', W/2, 65);
+  } else {
+    ctx.fillStyle = '#ff6b6b';
+    ctx.fillText('🔴 Acid dư — môi trường acid!', W/2, 65);
+  }
+}
+
+function phColor(ph) {
+  if (ph < 3) return { light: '#ff5252', dark: '#c62828', name: 'Acid mạnh' };
+  if (ph < 5) return { light: '#ff8a65', dark: '#e64a19', name: 'Acid' };
+  if (ph < 6.5) return { light: '#ffb74d', dark: '#ef6c00', name: 'Acid yếu' };
+  if (ph < 7.5) return { light: '#aed581', dark: '#689f38', name: 'Trung tính' };
+  if (ph < 9) return { light: '#4fc3f7', dark: '#0277bd', name: 'Base yếu' };
+  if (ph < 11) return { light: '#42a5f5', dark: '#1565c0', name: 'Base' };
+  return { light: '#5c6bc0', dark: '#283593', name: 'Base mạnh' };
+}
+
+function addDrop() {
+  if (lab3.drops >= 15) return;
+  lab3.drops++;
+  lab3.dropActive = true;
+  lab3.dropY = 380;
+  
+  // Animate drop
+  const animateDrop = () => {
+    lab3.dropY += 8;
+    drawLab3();
+    if (lab3.dropY > 450) {
+      lab3.dropActive = false;
+      drawLab3();
+    } else {
+      requestAnimationFrame(animateDrop);
+    }
+  };
+  animateDrop();
+  
+  const ph = Math.max(1, 14 - lab3.drops * 1.3);
+  document.getElementById('l3-drops').textContent = lab3.drops;
+  document.getElementById('l3-ph').textContent = ph.toFixed(1);
+  
+  const c = phColor(ph);
+  document.getElementById('l3-color').textContent = 
+    ph < 5 ? 'Đỏ' : ph < 6.5 ? 'Cam' : ph < 7.5 ? 'Tím' : 'Xanh';
+  document.getElementById('l3-color').style.color = c.dark;
+  document.getElementById('l3-state').textContent = 
+    ph < 6.5 ? 'Acid' : ph < 7.5 ? 'Trung tính' : 'Base';
+  document.getElementById('l3-state').style.color = c.dark;
+  
+  const speech = document.getElementById('lab3-speech');
+  if (ph > 6.5 && ph < 7.5) {
+    speech.className = 'speech happy';
+    speech.innerHTML = '🎉 Đây chính là điểm trung hòa! pH = 7, quỳ tím trở về màu tím gốc. Acid và base đã phản ứng vừa đủ tạo muối và nước!';
+  } else if (ph >= 7.5) {
+    speech.className = 'speech';
+    speech.innerHTML = '🔵 NaOH bắt đầu dư → pH > 7 → quỳ tím hóa xanh. Phản ứng: HCl + NaOH → NaCl + H₂O';
+  } else {
+    speech.className = 'speech';
+    speech.innerHTML = '🔴 Đang nhỏ NaOH, pH giảm dần từ 1 (acid) về 7 (trung tính). Tiếp tục nhỏ nhé!';
+  }
+  
+  drawLab3();
+}
+
+function autoNeutralize() {
+  if (lab3.animating) return;
+  lab3.animating = true;
+  const interval = setInterval(() => {
+    if (lab3.drops >= 10) {
+      clearInterval(interval);
+      lab3.animating = false;
+      return;
+    }
+    addDrop();
+  }, 400);
+}
+
+function resetLab3() {
+  lab3 = { drops: 0, animating: false, dropY: 0, dropActive: false };
+  document.getElementById('l3-drops').textContent = '0';
+  document.getElementById('l3-ph').textContent = '1.0';
+  document.getElementById('l3-color').textContent = 'Đỏ';
+  document.getElementById('l3-color').style.color = '';
+  document.getElementById('l3-state').textContent = 'Acid';
+  document.getElementById('l3-state').style.color = '';
+  const speech = document.getElementById('lab3-speech');
+  speech.className = 'speech';
+  speech.innerHTML = 'Cốc đang chứa HCl có quỳ tím hóa đỏ. Mình sẽ nhỏ từng giọt NaOH vào nhé. Xem màu sắc thay đổi thế nào!';
+  drawLab3();
+}
+
+// =========================================
+// ========== LAB 4: ĐIỀU CHẾ ============
+// =========================================
+let lab4 = { step: 0, crystals: [] };
+
+function drawLab4() {
+  const c = document.getElementById('canvas4');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  
+  // Background
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#f3eefa');
+  bg.addColorStop(1, '#d9ceef');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  
+  // Table
+  ctx.fillStyle = '#d4a574';
+  ctx.fillRect(0, H - 80, W, 80);
+  ctx.fillStyle = '#b8845a';
+  ctx.fillRect(0, H - 80, W, 8);
+  
+  // Beaker
+  const bX = W/2 - 110;
+  const bY = H - 340;
+  const bW = 220;
+  const bH = 260;
+  
+  // Beaker glass
+  ctx.fillStyle = 'rgba(200, 230, 255, 0.15)';
+  ctx.fillRect(bX, bY, bW, bH);
+  
+  // Step 1: CuO (black powder at bottom)
+  if (lab4.step >= 1 && lab4.step < 3) {
+    ctx.fillStyle = '#1a1a1a';
+    for (let i = 0; i < 40; i++) {
+      const px = bX + 20 + Math.random() * (bW - 40);
+      const py = bY + bH - 30 + Math.random() * 25;
+      ctx.beginPath();
+      ctx.arc(px, py, 2 + Math.random() * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  
+  // Step 2-4: Liquid
+  if (lab4.step >= 2) {
+    const liquidY = bY + 60;
+    const liquidH = bH - 65;
+    
+    let color1, color2;
+    if (lab4.step === 2) {
+      color1 = 'rgba(240, 240, 240, 0.5)';
+      color2 = 'rgba(220, 220, 220, 0.7)';
+    } else {
+      color1 = 'rgba(100, 181, 246, 0.85)';
+      color2 = 'rgba(30, 136, 229, 0.95)';
+    }
+    
+    const liquidGrad = ctx.createLinearGradient(0, liquidY, 0, bY + bH);
+    liquidGrad.addColorStop(0, color1);
+    liquidGrad.addColorStop(1, color2);
+    ctx.fillStyle = liquidGrad;
+    ctx.fillRect(bX + 5, liquidY, bW - 10, liquidH);
+    
+    // CuO particles dissolving (step 3)
+    if (lab4.step === 3) {
+      for (let i = 0; i < 15; i++) {
+        const px = bX + 30 + Math.random() * (bW - 60);
+        const py = liquidY + 40 + Math.random() * (liquidH - 40);
+        ctx.fillStyle = 'rgba(26, 26, 26, 0.4)';
+        ctx.beginPath();
+        ctx.arc(px, py, 2 + Math.random() * 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    
+    // Surface
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = bX + 5; x < bX + bW - 5; x += 4) {
+      const wy = liquidY + Math.sin(x * 0.2 + Date.now() * 0.005) * 2;
+      if (x === bX + 5) ctx.moveTo(x, wy);
+      else ctx.lineTo(x, wy);
+    }
+    ctx.stroke();
+  }
+  
+  // Step 5: Crystals
+  if (lab4.step >= 5) {
+    for (let i = 0; i < lab4.crystals.length; i++) {
+      const cr = lab4.crystals[i];
+      ctx.save();
+      ctx.translate(cr.x, cr.y);
+      ctx.rotate(cr.rotation);
+      
+      // Crystal shape (rhombus)
+      ctx.fillStyle = 'rgba(30, 136, 229, 0.9)';
+      ctx.strokeStyle = 'rgba(13, 71, 161, 1)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -cr.size);
+      ctx.lineTo(cr.size * 0.7, 0);
+      ctx.lineTo(0, cr.size);
+      ctx.lineTo(-cr.size * 0.7, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Shine
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.beginPath();
+      ctx.moveTo(0, -cr.size * 0.6);
+      ctx.lineTo(cr.size * 0.35, -cr.size * 0.1);
+      ctx.lineTo(0, -cr.size * 0.15);
+      ctx.lineTo(-cr.size * 0.35, -cr.size * 0.1);
+      ctx.closePath();
+      ctx.fill();
+      
+      ctx.restore();
+    }
+  }
+  
+  // Cute face
+  let mood = lab4.step === 5 ? 'happy' : lab4.step === 3 ? 'surprised' : 'normal';
+  drawBeakerFace(ctx, W/2, bY + 100, mood);
+  
+  // Beaker outline
+  ctx.strokeStyle = 'rgba(150, 180, 210, 0.7)';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(bX, bY);
+  ctx.lineTo(bX, bY + bH);
+  ctx.lineTo(bX + bW, bY + bH);
+  ctx.lineTo(bX + bW, bY);
+  ctx.stroke();
+  
+  // Rim
+  ctx.beginPath();
+  ctx.ellipse(W/2, bY, bW/2, 8, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  
+  // Glass highlight
+  ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.fillRect(bX + 12, bY + 15, 8, bH - 30);
+  
+  // Step labels
+  ctx.fillStyle = '#5a3f5c';
+  ctx.font = 'bold 18px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('💎 ĐIỀU CHẾ CuSO₄ TỪ CuO + H₂SO₄', W/2, 40);
+  
+  // Progress
+  const steps = ['Cho CuO', 'Rót H₂SO₄', 'Đun nóng', 'Bay hơi', 'Kết tinh'];
+  ctx.font = '12px Segoe UI';
+  ctx.fillStyle = 'rgba(90,63,92,0.6)';
+  const progressText = lab4.step === 0 ? '👆 Chọn bước 1 để bắt đầu!' :
+    `Bước ${lab4.step}/5: ${steps[lab4.step - 1]}`;
+  ctx.fillText(progressText, W/2, 65);
+  
+  // Formula
+  if (lab4.step >= 2) {
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillRect(20, 20, 260, 40);
+    ctx.strokeStyle = '#b5a3d9';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(20, 20, 260, 40);
+    ctx.fillStyle = '#5a3f5c';
+    ctx.font = 'bold 13px Courier New';
+    ctx.textAlign = 'left';
+    ctx.fillText('CuO + H₂SO₄ → CuSO₄ + H₂O', 30, 45);
+  }
+}
+
+function stepLab4(step) {
+  if (step !== lab4.step + 1) return;
+  lab4.step = step;
+  
+  if (step === 3) {
+    // Reaction happens, turn blue
+    const speech = document.getElementById('lab4-speech');
+    speech.className = 'speech happy';
+    speech.innerHTML = '✨ Phản ứng xảy ra! CuO (đen) tan dần, dung dịch chuyển sang màu XANH LAM đặc trưng của ion Cu²⁺!';
+  } else if (step === 4) {
+    const speech = document.getElementById('lab4-speech');
+    speech.className = 'speech';
+    speech.innerHTML = '💨 Đun bay hơi nước, dung dịch cô đặc dần...';
+  } else if (step === 5) {
+    // Generate crystals
+    lab4.crystals = [];
+    for (let i = 0; i < 15; i++) {
+      lab4.crystals.push({
+        x: W_mid() + (Math.random() - 0.5) * 180,
+        y: 340 + Math.random() * 100,
+        size: 6 + Math.random() * 10,
+        rotation: Math.random() * Math.PI
+      });
+    }
+    const speech = document.getElementById('lab4-speech');
+    speech.className = 'speech happy';
+    speech.innerHTML = '🎉 Tuyệt vời! Những tinh thể CuSO₄.5H₂O màu xanh lam đã kết tinh! Đây là sản phẩm cuối cùng của quá trình điều chế!';
+  } else if (step === 1) {
+    const speech = document.getElementById('lab4-speech');
+    speech.className = 'speech';
+    speech.innerHTML = '⚫ Đã cho bột CuO (đồng(II) oxide) màu đen vào cốc. Tiếp tục bước 2 nhé!';
+  } else if (step === 2) {
+    const speech = document.getElementById('lab4-speech');
+    speech.className = 'speech';
+    speech.innerHTML = '💧 Đã rót H₂SO₄ vào. Bây giờ đun nóng để phản ứng xảy ra!';
+  }
+  
+  document.getElementById('l4-step').textContent = step + '/5';
+  if (step >= 3) {
+    document.getElementById('l4-product').textContent = 'CuSO₄';
+    document.getElementById('l4-color').textContent = 'Xanh lam';
+    document.getElementById('l4-color').style.color = '#1976d2';
+  }
+  if (step >= 5) {
+    document.getElementById('l4-crystal').textContent = lab4.crystals.length;
+  }
+  
+  drawLab4();
+}
+
+function W_mid() { return document.getElementById('canvas4').width / 2; }
+
+function resetLab4() {
+  lab4 = { step: 0, crystals: [] };
+  document.getElementById('l4-step').textContent = '0/5';
+  document.getElementById('l4-product').textContent = 'Chưa có';
+  document.getElementById('l4-color').textContent = 'Trong suốt';
+  document.getElementById('l4-color').style.color = '';
+  document.getElementById('l4-crystal').textContent = '0';
+  const speech = document.getElementById('lab4-speech');
+  speech.className = 'speech';
+  speech.innerHTML = 'Hôm nay mình điều chế CuSO₄ - tinh thể xanh lam đẹp lắm! Làm theo 5 bước nhé!';
+  drawLab4();
+}
+
+// =========================================
+// ========== LAB 5: PHÂN BÓN ============
+// =========================================
+let lab5 = {
+  selected: -1,
+  fertilizers: [
+    { name: 'NH₄NO₃', type: 'N (Đạm)', emoji: '🌱', color: '#8bc34a' },
+    { name: 'Ca(H₂PO₄)₂', type: 'P (Lân)', emoji: '🌸', color: '#f489a2' },
+    { name: 'KCl', type: 'K (Kali)', emoji: '🌾', color: '#ffc857' }
+  ],
+  results: { sol: '', flame: '', ag: '' }
+};
+
+function drawLab5() {
+  const c = document.getElementById('canvas5');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  
+  // Background
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#e8f6fc');
+  bg.addColorStop(1, '#c2e3f0');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  
+  // Table
+  ctx.fillStyle = '#d4a574';
+  ctx.fillRect(0, H - 80, W, 80);
+  ctx.fillStyle = '#b8845a';
+  ctx.fillRect(0, H - 80, W, 8);
+  
+  // 3 sample dishes
+  const dishY = H - 220;
+  const dishPositions = [W/2 - 220, W/2, W/2 + 220];
+  
+  lab5.fertilizers.forEach((f, i) => {
+    const x = dishPositions[i];
+    const isSelected = lab5.selected === i;
+    
+    // Highlight selected
+    if (isSelected) {
+      ctx.fillStyle = 'rgba(255, 200, 87, 0.3)';
+      ctx.beginPath();
+      ctx.arc(x, dishY + 30, 100, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    // Dish
+    ctx.fillStyle = '#f0f0f0';
+    ctx.beginPath();
+    ctx.ellipse(x, dishY + 30, 70, 25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#999';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    
+    // Powder sample
+    ctx.fillStyle = isSelected ? f.color : '#d0d0d0';
+    ctx.beginPath();
+    ctx.ellipse(x, dishY + 25, 50, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Label
+    ctx.fillStyle = '#5a3f5c';
+    ctx.font = 'bold 14px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText('Mẫu ' + (i + 1), x, dishY - 20);
+    
+    // Question mark (not identified)
+    if (!isSelected) {
+      ctx.font = 'bold 24px Segoe UI';
+      ctx.fillStyle = '#999';
+      ctx.fillText('?', x, dishY - 45);
+    }
+    
+    // Show type if selected
+    if (isSelected) {
+      ctx.font = 'bold 16px Segoe UI';
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.type, x, dishY + 90);
+      ctx.font = 'bold 13px Courier New';
+      ctx.fillStyle = '#5a3f5c';
+      ctx.fillText(f.name, x, dishY + 110);
+    }
+  });
+  
+  // Flame test visualization
+  if (lab5.results.flame) {
+    const sel = lab5.selected;
+    if (sel >= 0) {
+      const f = lab5.fertilizers[sel];
+      const flameX = dishPositions[sel];
+      const flameY = dishY + 10;
+      
+      // Flame colors based on fertilizer
+      let flameColor1, flameColor2;
+      if (f.type.includes('K')) {
+        flameColor1 = 'rgba(156, 39, 176, 0.9)';
+        flameColor2 = 'rgba(255, 200, 87, 0.5)';
+      } else if (f.type.includes('P')) {
+        flameColor1 = 'rgba(255, 87, 34, 0.9)';
+        flameColor2 = 'rgba(255, 200, 100, 0.5)';
+      } else {
+        flameColor1 = 'rgba(255, 235, 59, 0.7)';
+        flameColor2 = 'rgba(255, 255, 255, 0.3)';
+      }
+      
+      // Draw flame
+      const time = Date.now() * 0.005;
+      for (let j = 0; j < 5; j++) {
+        const offsetY = -j * 15;
+        const size = 40 - j * 5 + Math.sin(time + j) * 5;
+        const grad = ctx.createRadialGradient(flameX, flameY + offsetY, 0, flameX, flameY + offsetY, size);
+        grad.addColorStop(0, flameColor1);
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(flameX + Math.sin(time + j) * 8, flameY + offsetY, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  
+  // AgNO3 precipitate visualization
+  if (lab5.results.ag) {
+    const sel = lab5.selected;
+    if (sel >= 0 && lab5.fertilizers[sel].name === 'KCl') {
+      // White precipitate
+      const x = dishPositions[sel];
+      for (let i = 0; i < 20; i++) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.beginPath();
+        ctx.arc(x - 40 + Math.random() * 80, dishY + 20 + Math.random() * 20, 2 + Math.random() * 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  
+  // Title
+  ctx.fillStyle = '#4a6b7e';
+  ctx.font = 'bold 18px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('🌱 PHÂN BIỆT PHÂN BÓN N - P - K', W/2, 40);
+  
+  // Instruction
+  ctx.font = '13px Segoe UI';
+  ctx.fillStyle = 'rgba(74,107,126,0.7)';
+  if (lab5.selected === -1) {
+    ctx.fillText('👆 Chọn một mẫu phân bón để thử nghiệm!', W/2, 65);
+  } else {
+    const f = lab5.fertilizers[lab5.selected];
+    ctx.fillText(`Đang thử mẫu ${lab5.selected + 1} — Hãy chọn thử nghiệm bên phải!`, W/2, 65);
+  }
+}
+
+function selectFert(idx) {
+  lab5.selected = idx;
+  lab5.results = { sol: '', flame: '', ag: '' };
+  document.getElementById('l5-sol').textContent = 'Chưa thử';
+  document.getElementById('l5-sol').style.color = '';
+  document.getElementById('l5-flame').textContent = 'Chưa thử';
+  document.getElementById('l5-flame').style.color = '';
+  document.getElementById('l5-ag').textContent = 'Chưa thử';
+  document.getElementById('l5-ag').style.color = '';
+  document.getElementById('l5-result').textContent = 'Chưa xác định';
+  document.getElementById('l5-result').style.color = '';
+  
+  const speech = document.getElementById('lab5-speech');
+  speech.className = 'speech';
+  speech.innerHTML = `Đã chọn mẫu ${idx + 1}. Hãy thử các nghiệm để nhận biết đây là phân bón gì nhé!`;
+  
+  drawLab5();
+}
+
+function testSolubility() {
+  if (lab5.selected === -1) {
+    alert('Hãy chọn một mẫu phân bón trước!');
+    return;
+  }
+  lab5.results.sol = 'Tan tốt';
+  document.getElementById('l5-sol').textContent = 'Tan tốt';
+  document.getElementById('l5-sol').style.color = '#4a7c68';
+  
+  const speech = document.getElementById('lab5-speech');
+  speech.className = 'speech';
+  speech.innerHTML = '💧 Cả 3 loại phân bón đều tan tốt trong nước. Thử nghiệm này chưa đủ để phân biệt!';
+  
+  drawLab5();
+}
+
+function testFlame() {
+  if (lab5.selected === -1) {
+    alert('Hãy chọn một mẫu phân bón trước!');
+    return;
+  }
+  lab5.results.flame = true;
+  const f = lab5.fertilizers[lab5.selected];
+  
+  let flameDesc, flameColor;
+  if (f.type.includes('K')) {
+    flameDesc = 'Tím (Kali)';
+    flameColor = '#9c27b0';
+    document.getElementById('l5-result').textContent = 'Kali (K)';
+    document.getElementById('l5-result').style.color = '#9c27b0';
+  } else if (f.type.includes('P')) {
+    flameDesc = 'Đỏ cam (Canxi)';
+    flameColor = '#ff5722';
+  } else {
+    flameDesc = 'Vàng nhạt';
+    flameColor = '#ffc857';
+  }
+  
+  document.getElementById('l5-flame').textContent = flameDesc;
+  document.getElementById('l5-flame').style.color = flameColor;
+  
+  const speech = document.getElementById('lab5-speech');
+  if (f.type.includes('K')) {
+    speech.className = 'speech happy';
+    speech.innerHTML = '🔥 Ngọn lửa màu TÍM đặc trưng — đây là phân KALI (K) chứa ion K⁺! Kali giúp cây cứng cáp, chín nhanh.';
+  } else if (f.type.includes('P')) {
+    speech.className = 'speech';
+    speech.innerHTML = '🔥 Ngọn lửa màu đỏ cam — đây là phân LÂN (P) chứa ion Ca²⁺! Lân giúp cây ra hoa, phát triển rễ.';
+  } else {
+    speech.className = 'speech';
+    speech.innerHTML = '🔥 Ngọn lửa vàng nhạt — có thể là phân ĐẠM (N) hoặc hỗn hợp. Cần thêm thử nghiệm AgNO₃ để xác định chính xác hơn!';
+  }
+  
+  drawLab5();
+}
+
+function testAgNO3() {
+  if (lab5.selected === -1) {
+    alert('Hãy chọn một mẫu phân bón trước!');
+    return;
+  }
+  lab5.results.ag = true;
+  const f = lab5.fertilizers[lab5.selected];
+  
+  let result, resultColor, resultText;
+  if (f.name === 'KCl') {
+    result = 'Kết tủa trắng';
+    resultColor = '#4a6b7e';
+    resultText = 'KCl';
+    document.getElementById('l5-result').textContent = 'Kali (KCl)';
+    document.getElementById('l5-result').style.color = '#9c27b0';
+  } else {
+    result = 'Không kết tủa';
+    resultColor = '#8b7a90';
+  }
+  
+  document.getElementById('l5-ag').textContent = result;
+  document.getElementById('l5-ag').style.color = resultColor;
+  
+  const speech = document.getElementById('lab5-speech');
+  if (f.name === 'KCl') {
+    speech.className = 'speech happy';
+    speech.innerHTML = '🧪 Xuất hiện KẾT TỦA TRẮNG (AgCl) → đây là phân KALI (KCl)! Phương trình: KCl + AgNO₃ → AgCl↓ + KNO₃';
+  } else {
+    speech.className = 'speech';
+    speech.innerHTML = '🧪 Không có kết tủa trắng → mẫu này không phải KCl. Có thể là phân đạm hoặc phân lân!';
+  }
+  
+  drawLab5();
+}
+
+function resetLab5() {
+  lab5.selected = -1;
+  lab5.results = { sol: '', flame: '', ag: '' };
+  document.getElementById('l5-sol').textContent = 'Chưa thử';
+  document.getElementById('l5-sol').style.color = '';
+  document.getElementById('l5-flame').textContent = 'Chưa thử';
+  document.getElementById('l5-flame').style.color = '';
+  document.getElementById('l5-ag').textContent = 'Chưa thử';
+  document.getElementById('l5-ag').style.color = '';
+  document.getElementById('l5-result').textContent = 'Chưa xác định';
+  document.getElementById('l5-result').style.color = '';
+  const speech = document.getElementById('lab5-speech');
+  speech.className = 'speech';
+  speech.innerHTML = 'Có 3 mẫu phân bón: đạm (N), lân (P), kali (K). Hãy thử nghiệm để nhận biết từng mẫu nhé!';
+  drawLab5();
+}
+
+// =========================================
+// ========== QUIZ =======================
+// =========================================
+const quizData = [
+  { q: 'Acid là hợp chất có nguyên tử:', opts: ['Kim loại liên kết OH', 'H liên kết với gốc acid', 'Kim loại liên kết O', 'O liên kết với H'], ans: 1, exp: 'Acid là hợp chất mà phân tử gồm một hay nhiều nguyên tử H liên kết với gốc acid.' },
+  { q: 'Base là hợp chất có nguyên tử kim loại liên kết với:', opts: ['O', 'H', 'Nhóm OH', 'Gốc acid'], ans: 2, exp: 'Base: kim loại liên kết với một hay nhiều nhóm hydroxide (OH).' },
+  { q: 'Quỳ tím trong dung dịch acid hóa màu:', opts: ['Xanh', 'Đỏ', 'Tím', 'Không đổi'], ans: 1, exp: 'Acid làm quỳ tím hóa đỏ.' },
+  { q: 'Quỳ tím trong dung dịch base hóa màu:', opts: ['Xanh', 'Đỏ', 'Tím', 'Không đổi'], ans: 0, exp: 'Base làm quỳ tím hóa xanh.' },
+  { q: 'Phenolphthalein trong dung dịch base hóa màu:', opts: ['Đỏ', 'Xanh', 'Hồng', 'Không đổi'], ans: 2, exp: 'Phenolphthalein (không màu) hóa hồng trong môi trường base.' },
+  { q: 'pH = 7 là môi trường:', opts: ['Acid', 'Base', 'Trung tính', 'Lưỡng tính'], ans: 2, exp: 'pH = 7 là trung tính. pH < 7 acid, pH > 7 base.' },
+  { q: 'Acid có trong giấm ăn là:', opts: ['HCl', 'H₂SO₄', 'CH₃COOH', 'HNO₃'], ans: 2, exp: 'Giấm ăn chứa acid acetic (CH₃COOH) nồng độ 2-5%.' },
+  { q: 'Chất nào sau đây là Oxide acid?', opts: ['Na₂O', 'CaO', 'CO₂', 'MgO'], ans: 2, exp: 'CO₂ là oxide của phi kim → oxide acid. Na₂O, CaO, MgO là oxide base.' },
+  { q: 'Chất nào sau đây là Oxide base?', opts: ['CO₂', 'SO₂', 'CuO', 'P₂O₅'], ans: 2, exp: 'CuO là oxide của kim loại đồng → oxide base.' },
+  { q: 'Phản ứng: Acid + Base → ?', opts: ['Muối + H₂', 'Muối + H₂O', 'Muối + O₂', 'Base mới'], ans: 1, exp: 'Acid + Base → Muối + H₂O. Đây là phản ứng trung hòa.' },
+  { q: 'Phản ứng: NaOH + HCl → ?', opts: ['NaCl + H₂', 'NaCl + H₂O', 'NaClO + H₂', 'NaOH + HCl'], ans: 1, exp: 'NaOH + HCl → NaCl + H₂O.' },
+  { q: 'Quy tắc pha loãng H₂SO₄ đặc:', opts: ['Rót nước vào acid', 'Rót acid vào nước', 'Trộn cùng lúc', 'Đun nóng trước'], ans: 1, exp: 'Phải rót từ từ ACID vào NƯỚC (không làm ngược lại) để an toàn.' },
+  { q: 'Khi pha loãng acid đặc, phản ứng:', opts: ['Thu nhiệt', 'Tỏa nhiệt mạnh', 'Không đổi nhiệt', 'Đóng băng'], ans: 1, exp: 'Pha loãng H₂SO₄ đặc tỏa nhiệt rất mạnh, có thể gây bỏng.' },
+  { q: 'Phân đạm cung cấp nguyên tố:', opts: ['N', 'P', 'K', 'Ca'], ans: 0, exp: 'Phân đạm (N) giúp cây phát triển lá, thân.' },
+  { q: 'Phân lân cung cấp nguyên tố:', opts: ['N', 'P', 'K', 'Na'], ans: 1, exp: 'Phân lân (P) giúp cây ra hoa, kết quả.' },
+  { q: 'Phân kali cung cấp nguyên tố:', opts: ['N', 'P', 'K', 'Mg'], ans: 2, exp: 'Phân kali (K) giúp cây cứng cáp, chín nhanh.' },
+  { q: 'Điều chế CuSO₄ từ:', opts: ['Cu + HCl', 'CuO + H₂SO₄', 'Cu + NaOH', 'CuO + H₂O'], ans: 1, exp: 'CuO + H₂SO₄ → CuSO₄ + H₂O. CuSO₄ có màu xanh lam.' },
+  { q: 'CuSO₄ có màu:', opts: ['Trắng', 'Đen', 'Xanh lam', 'Đỏ'], ans: 2, exp: 'CuSO₄ khan màu trắng, CuSO₄.5H₂O màu xanh lam.' },
+  { q: 'Dung dịch NaCl có pH:', opts: ['< 7', '= 7', '> 7', '= 14'], ans: 1, exp: 'NaCl tan trong nước tạo môi trường trung tính, pH = 7.' },
+  { q: 'Để nhận biết phân KCl, ta dùng:', opts: ['Quỳ tím', 'Phenolphthalein', 'AgNO₃', 'Nước'], ans: 2, exp: 'KCl + AgNO₃ → AgCl↓ (trắng) + KNO₃. Kết tủa trắng đặc trưng.' }
+];
+
+let quizState = { correct: 0, wrong: 0, answered: new Set() };
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-list');
+  if (!container) return;
+  container.innerHTML = '';
+  quizState = { correct: 0, wrong: 0, answered: new Set() };
+  quizData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q-' + idx;
+    const letters = ['A', 'B', 'C', 'D'];
+    card.innerHTML = `
+      <div class="q-head">
+        <div class="q-num">${idx + 1}</div>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="q-opts">
+        ${item.opts.map((opt, i) => `
+          <div class="q-opt" onclick="answerQuiz(${idx}, ${i})">
+            <span class="opt-let">${letters[i]}.</span>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="q-explain" id="exp-${idx}">
+        <strong>💡 Giải thích:</strong> ${item.exp}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  updateQuizScore();
+}
+
+function answerQuiz(qIdx, choice) {
+  if (quizState.answered.has(qIdx)) return;
+  quizState.answered.add(qIdx);
+  const card = document.getElementById('q-' + qIdx);
+  const opts = card.querySelectorAll('.q-opt');
+  const item = quizData[qIdx];
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[item.ans].classList.add('correct');
+  if (choice === item.ans) {
+    quizState.correct++;
+    card.classList.add('correct');
+  } else {
+    quizState.wrong++;
+    opts[choice].classList.add('wrong');
+    card.classList.add('wrong');
+  }
+  document.getElementById('exp-' + qIdx).classList.add('show');
+  updateQuizScore();
+}
+
+function updateQuizScore() {
+  document.getElementById('quiz-correct').textContent = quizState.correct;
+  document.getElementById('quiz-wrong').textContent = quizState.wrong;
+  document.getElementById('quiz-percent').textContent = Math.round(quizState.answered.size / quizData.length * 100) + '%';
+}
+
+function resetQuiz() {
+  renderQuiz();
+}
+
+// =========================================
+// ========== ESSAY =======================
+// =========================================
+const essayData = [
+  { q: 'Nêu định nghĩa Acid, Base, Oxide và cho 2 ví dụ mỗi loại.',
+    a: `<p><b>1. Acid:</b> Hợp chất mà phân tử gồm một hay nhiều nguyên tử H liên kết với gốc acid.</p>
+        <p>Ví dụ: HCl (acid hydrochloric), H₂SO₄ (acid sulfuric)</p>
+        <p><b>2. Base:</b> Hợp chất mà phân tử gồm một nguyên tử kim loại liên kết với một hay nhiều nhóm OH.</p>
+        <p>Ví dụ: NaOH (natri hydroxide), Ca(OH)₂ (canxi hydroxide)</p>
+        <p><b>3. Oxide:</b> Hợp chất của hai nguyên tố, trong đó có một nguyên tố là oxygen.</p>
+        <p>Ví dụ: CaO (oxide base), CO₂ (oxide acid)</p>` },
+  { q: 'Trình bày phương pháp nhận biết 3 dung dịch mất nhãn: HCl, NaOH, NaCl.',
+    a: `<p><b>Bước 1:</b> Lấy mỗi dung dịch một ít làm mẫu thử.</p>
+        <p><b>Bước 2:</b> Nhỏ vài giọt quỳ tím vào 3 mẫu:</p>
+        <p>• Mẫu làm quỳ hóa <b>đỏ</b> → dung dịch <b>HCl</b>.</p>
+        <p>• Mẫu làm quỳ hóa <b>xanh</b> → dung dịch <b>NaOH</b>.</p>
+        <p>• Mẫu <b>không đổi màu</b> → dung dịch <b>NaCl</b>.</p>
+        <p><b>Kết luận:</b> Đã nhận biết được cả 3 dung dịch.</p>` },
+  { q: 'Vì sao phải rót từ từ acid vào nước khi pha loãng, không làm ngược lại?',
+    a: `<p><b>Lý do:</b> Khi pha loãng H₂SO₄ đặc, phản ứng tỏa nhiệt rất mạnh:</p>
+        <div class="formula">H₂SO₄ đặc + H₂O → H₂SO₄ loãng + Q</div>
+        <p><b>Nếu rót acid vào nước:</b> nước có khối lượng lớn hấp thụ nhiệt tốt → an toàn.</p>
+        <p><b>Nếu rót nước vào acid:</b> nước ít, nhiệt tỏa cục bộ → nước sôi đột ngột → acid bắn ra ngoài → gây bỏng nặng.</p>
+        <p><b>Quy tắc vàng:</b> "Rót từ từ acid vào nước, không bao giờ làm ngược lại!"</p>` },
+  { q: 'Trình bày phản ứng trung hòa. Cho ví dụ và nêu ứng dụng thực tế.',
+    a: `<p><b>Định nghĩa:</b> Phản ứng trung hòa là phản ứng giữa acid và base, tạo ra muối và nước.</p>
+        <div class="formula">HCl + NaOH → NaCl + H₂O</div>
+        <p><b>Đặc điểm:</b> Tỏa nhiệt, pH chuyển về 7 khi vừa đủ.</p>
+        <p><b>Ứng dụng thực tế:</b></p>
+        <p>• <b>Y học:</b> Thuốc kháng acid (Mg(OH)₂, Al(OH)₃) trung hòa HCl dư trong dạ dày.</p>
+        <p>• <b>Nông nghiệp:</b> Bón vôi CaO/Ca(OH)₂ để khử chua đất.</p>
+        <p>• <b>Môi trường:</b> Xử lý nước thải acid bằng base.</p>
+        <p>• <b>Công nghiệp:</b> Sản xuất muối, kiểm soát pH.</p>` },
+  { q: 'Cho 8 gam NaOH tác dụng vừa đủ với HCl. Tính khối lượng NaCl thu được. (Na=23, O=16, H=1, Cl=35,5)',
+    a: `<p><b>Tóm tắt:</b> m_NaOH = 8g, phản ứng với HCl vừa đủ. Tính m_NaCl.</p>
+        <p><b>Giải:</b></p>
+        <p>PTHH:</p>
+        <div class="formula">NaOH + HCl → NaCl + H₂O</div>
+        <p>Tính số mol NaOH:</p>
+        <div class="formula">n_NaOH = 8/40 = 0,2 (mol)</div>
+        <p>Theo PTHH: n_NaCl = n_NaOH = 0,2 (mol)</p>
+        <p>Khối lượng NaCl:</p>
+        <div class="formula">M_NaCl = 23 + 35,5 = 58,5 (g/mol)</div>
+        <div class="formula">m_NaCl = 0,2 × 58,5 = 11,7 (g)</div>
+        <p><b>Đáp số:</b> Khối lượng NaCl = 11,7 gam.</p>` },
+  { q: 'Phân bón hóa học là gì? Kể tên 3 loại phân bón chính và công dụng của chúng.',
+    a: `<p><b>Phân bón hóa học:</b> Là các chất chứa các nguyên tố dinh dưỡng cần thiết cho cây trồng (N, P, K và các nguyên tố vi lượng).</p>
+        <p><b>3 loại phân bón chính:</b></p>
+        <p><b>1. Phân đạm (N):</b> Chứa nguyên tố nitrogen.</p>
+        <p>• Ví dụ: Urea CO(NH₂)₂, NH₄NO₃</p>
+        <p>• Công dụng: Giúp cây phát triển lá, thân, tăng năng suất.</p>
+        <p><b>2. Phân lân (P):</b> Chứa nguyên tố phosphorus.</p>
+        <p>• Ví dụ: Ca(H₂PO₄)₂</p>
+        <p>• Công dụng: Giúp cây ra rễ, ra hoa, kết quả sớm.</p>
+        <p><b>3. Phân kali (K):</b> Chứa nguyên tố potassium.</p>
+        <p>• Ví dụ: KCl, K₂SO₄</p>
+        <p>• Công dụng: Giúp cây cứng cáp, chín nhanh, chống sâu bệnh.</p>
+        <p><b>Lưu ý:</b> Cần bón phân đúng liều lượng, cân đối N-P-K, tránh ô nhiễm môi trường.</p>` }
+];
+
+function renderEssay() {
+  const container = document.getElementById('essay-list');
+  if (!container) return;
+  container.innerHTML = '';
+  essayData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'essay-card';
+    card.innerHTML = `
+      <div class="q-head">
+        <div class="q-num">${idx + 1}</div>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <button class="toggle-btn" onclick="toggleEssay(${idx})">
+        <span id="etext-${idx}">👁️ Xem lời giải</span>
+      </button>
+      <div class="answer-box" id="ans-${idx}">
+        <div class="label">✅ Lời giải chi tiết</div>
+        ${item.a}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleEssay(idx) {
+  const box = document.getElementById('ans-' + idx);
+  const text = document.getElementById('etext-' + idx);
+  box.classList.toggle('show');
+  text.textContent = box.classList.contains('show') ? '🙈 Ẩn lời giải' : '👁️ Xem lời giải';
+}
+
+function toggleAllEssays(show) {
+  essayData.forEach((_, idx) => {
+    const box = document.getElementById('ans-' + idx);
+    const text = document.getElementById('etext-' + idx);
+    if (box) {
+      if (show) {
+        box.classList.add('show');
+        text.textContent = '🙈 Ẩn lời giải';
+      } else {
+        box.classList.remove('show');
+        text.textContent = '👁️ Xem lời giải';
+      }
+    }
+  });
+}
+
+// =========================================
+// ========== INIT =========================
+// =========================================
+setTimeout(() => {
+  drawLab1();
+  // Continuous animation for lab2 steam/splash and lab5 flame
+  function continuousAnimate() {
+    if (document.getElementById('lab2').classList.contains('active') && lab2Anim) {
+      // already animating
+    }
+    if (document.getElementById('lab5').classList.contains('active')) {
+      if (lab5.results.flame || lab5.results.ag) drawLab5();
+    }
+    requestAnimationFrame(continuousAnimate);
+  }
+  continuousAnimate();
+}, 100);
+</script>
+
+</body>
+</html>
